@@ -3,8 +3,8 @@
 
 ## Sitios
 - https://niubision.com/ — ventas y planes de coaching (principal)
-- https://niubision.app/ — app de clientes (NB Coaching)
-- https://workouts.niubision.app/ — NiuBision Fitness Workouts (programas self-serve)
+- https://niubision.app/ — NB Coaching, la app del cliente (código de 6 dígitos, sin cuenta de correo)
+- https://workouts.niubision.app/ — NiuBision Fitness Workouts (programas por su cuenta, en español)
 
 ## Contacto
 - Email: niubision@gmail.com
@@ -12,11 +12,23 @@
 - Instagram: https://www.instagram.com/niubision/
 - Facebook: https://www.facebook.com/61553061513345
 
-## Precios (IVU incluido)
-- Evaluación 40 min: 43.49 USD
-- Coaching Estándar: 143.84 USD/mes (fundador 110.38 USD/mes cuando aplique)
-- NB Workouts Premium: 11.14 USD/mes o 66.89 USD/año
+## Precios (el número es el que se paga; IVU 11.5 % ya incluido)
+- Evaluación 40 min: 43.49 USD (antes de IVU 39.00 + IVU 4.49). Se descuenta si después contrata un plan de coaching.
+- Coaching Base: 108.16 USD/mes. Plan escrito, un ajuste al mes, mensajes en 24 a 48 h. Sin check-in semanal, sin video y sin llamada.
+- Coaching Estándar: 143.84 USD/mes. Fundador 110.38 USD/mes para los primeros 5, mientras el plan siga activo.
+- Coaching Premium: 219.66 USD/mes. Videollamada semanal. Máximo 8 clientes. No incluye sesiones de gimnasio.
+- Estándar 12 semanas, un pago: 389.14 USD (sale a 129.71 USD al mes, ya con IVU).
+- Premium 12 semanas, un pago: 589.84 USD (sale a 196.61 USD al mes, ya con IVU). Incluye las 12 videollamadas.
+- Sesión en gimnasio: 61.33 USD / 55 min. Pack 8: 446.00 USD (caduca a las 8 semanas). Domicilio 78.05. Pareja 89.20.
+- Armado de rutina: 13.38 USD.
+- NB Workouts Premium: 11.14 USD/mes o 66.89 USD/año. Precio fundador del primer año: 55.74 USD para los primeros 100 suscriptores anuales. Prueba de 7 días, una vez por cuenta.
+
+## Lo que las apps hacen y no hacen
+- NB Coaching: la sesión de hoy, series y Listo. Fotos y claves de cada ejercicio. Check-in semanal y dos correcciones de video al mes empiezan en Estándar. El cliente graba; Miguel anota por escrito.
+- NiuBision no publica videos de ejercicio propios y no graba audio de ejercicios.
+- No es un plan de alimentación y no se receta dieta. Hábitos de entrenamiento y recuperación, con su fuente.
+- NB Workouts no vende el coaching 1:1. Eso se contrata en niubision.app.
 
 ## Notas
-- Sin reseñas inventadas. Sin promesas de videos o voz del coach.
+- Sin reseñas inventadas.
 - Taglines: «El trabajo se ve. No se finge.» / «See the work. Enjoy the day.»
