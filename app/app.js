@@ -17661,6 +17661,15 @@ function founderNote(p) {
   if (n === 0) return `<p class="warn" style="font-size:13px;margin-top:6px"><strong>Cupos fundador agotados.</strong> Elija NiuBision Estándar a 143.84 USD/mes.</p>`;
   return `<p class="ok" style="margin-top:6px">Precio fundador 110.38 USD/mes para los primeros 5${typeof n === "number" ? " — quedan " + n : ""}.</p>`;
 }
+/* Reto 21 días: tarjeta discreta solo para visitantes (sin sesión). Nunca se muestra a clientes con coaching activo. */
+function reto21CardHtml() {
+  return `<div class="card reto21-card">
+      <p class="tagline">¿Prefiere empezar por su cuenta?</p>
+      <h3>Reto 21 días — No esperes a enero · 19 USD</h3>
+      <p class="muted">Guía PDF de 10 páginas, tracker imprimible y correos de seguimiento los días 1, 7, 14 y 21. Pago único, IVU incluido. Es para hacerlo solo: no incluye revisión del entrenador.</p>
+      <a class="btn ghost" href="${nbWebUrl()}/#reto-21-dias" target="_blank" rel="noopener">Ver el Reto 21 días</a>
+    </div>`;
+}
 function pricesView() {
   loadFounderLeft();
   const chip = state.role === "client" ? `<p>${packChip(selfClient())}</p>` : "";
@@ -17684,6 +17693,7 @@ function pricesView() {
         <li><strong>Armado 13.38</strong> — una rutina extra de la biblioteca. Es una rutina escrita, no un mes con el coach.</li>
       </ul>
     </div>
+    ${state.role === "guest" ? reto21CardHtml() : ""}
     <div class="card compare">
       <div class="h"></div><div class="h">Base</div><div class="h">Estándar</div><div class="h">Premium</div>
       <div>Precio (IVU incl.)</div><div>108.16 USD/mes</div><div>143.84 USD/mes</div><div>219.66 USD/mes</div>

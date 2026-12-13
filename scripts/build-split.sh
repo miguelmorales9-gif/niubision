@@ -27,6 +27,8 @@ APP_HEADERS="/*\n  Strict-Transport-Security: max-age=31536000; includeSubDomain
 # ---- web (landing) ----
 cp -r "$root/web/assets" "$out/web/"
 sub "$root/web/index.html" "$out/web/index.html"
+# Reto 21 días: la portada vertical (1080×1350) entra solo si el archivo existe; si no, queda la portada tipográfica.
+if [ -f "$root/web/assets/reto-21-dias-portada.jpg" ]; then sed -i 's#<!--RETO21_COVER-->#<img src="/assets/reto-21-dias-portada.jpg" alt="Portada del Reto 21 días — No esperes a enero" width="1080" height="1350" loading="lazy" decoding="async">#' "$out/web/index.html"; fi
 [ "${NB_STRIPE:-0}" = 1 ] && sed -i 's/ data-stripe hidden/ data-stripe/g' "$out/web/index.html"
 cp "$root/web/404.html" "$out/web/404.html"
 cp "$root/web/site.webmanifest" "$out/web/site.webmanifest"
