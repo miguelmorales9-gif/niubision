@@ -596,9 +596,56 @@
     html.js .reveal { opacity: 1; transform: none; }
   }
 
+
+  /* ---- Reto 21 días ---- */
+  .reto21 { background: radial-gradient(120% 80% at 85% 0%, rgba(255, 138, 31, 0.10), transparent 60%), var(--ink); }
+  .r21-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 48px; align-items: start; }
+  .r21-cover { position: relative; aspect-ratio: 4 / 5; border-radius: var(--r-photo); overflow: hidden; border: 1px solid var(--line-2); background: linear-gradient(160deg, var(--ink-3), var(--ink) 70%); box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45); }
+  .r21-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  .r21-cover:has(img) .r21-type { display: none; }
+  .r21-cover .r21-type { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 30px 28px; }
+  .r21-type .k { font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--ember-2); font-weight: 700; }
+  .r21-type .n { font-family: var(--serif); font-size: clamp(88px, 12vw, 150px); line-height: .85; letter-spacing: -0.04em; color: var(--cream); }
+  .r21-type .n small { display: block; font-size: .32em; letter-spacing: -0.01em; margin-top: 8px; }
+  .r21-type .t { font-family: var(--serif); font-size: clamp(26px, 3vw, 34px); line-height: 1.05; color: var(--cream); }
+  .r21-type .t em { color: var(--ember-2); font-style: italic; }
+  .r21-type .b { font-size: 13px; color: var(--muted); border-top: 1px solid var(--line-2); padding-top: 14px; }
+  .r21-body h2 { margin-bottom: 14px; }
+  .r21-body .lede { margin-bottom: 18px; }
+  .r21-promise { margin: 0 0 26px; }
+  .r21-promise p { font-family: var(--serif); font-size: clamp(19px, 2vw, 24px); line-height: 1.3; color: var(--cream); margin: 0 0 12px; }
+  .r21-promise b { color: var(--ember-2); }
+  .r21-inc b { color: var(--cream); }
+  .r21-support { font-family: var(--serif); font-style: italic; color: var(--soft); font-size: 17px; line-height: 1.35; margin: 14px 0 0; text-align: center; }
+  .r21-who { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0 0 26px; }
+  .r21-who > div { border: 1px solid var(--line); border-radius: var(--r-card); padding: 18px 20px; background: rgba(23, 22, 27, 0.6); }
+  .r21-who h3 { font-size: 17px; margin-bottom: 10px; }
+  .r21-who ul, .r21-inc { margin: 0; padding-left: 20px; color: var(--soft); }
+  .r21-who li, .r21-inc li { margin: 6px 0; line-height: 1.45; }
+  .r21-who .no h3 { color: var(--muted); }
+  .r21-inc { margin-bottom: 26px; }
+  .r21-buy { border: 1px solid rgba(255, 138, 31, 0.45); border-radius: var(--r-card); padding: 22px; background: var(--ink-2); margin-bottom: 22px; }
+  .r21-price { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 6px; }
+  .r21-price b { font-family: var(--serif); font-size: 54px; line-height: 1; color: var(--cream); }
+  .r21-price s { color: var(--muted); font-size: 22px; }
+  .r21-price span { font-size: 14px; color: var(--ember-2); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .r21-buy .note { color: var(--muted); font-size: 14px; margin: 0 0 16px; }
+  .r21-buy .btn { width: 100%; }
+  .r21-buy .err { color: #ffb4a8; font-size: 14px; margin: 10px 0 0; }
+  .r21-guarantee { border-left: 3px solid var(--ember); padding: 4px 0 4px 16px; margin: 0 0 26px; color: var(--soft); }
+  .r21-guarantee b { color: var(--cream); }
+  .r21-ok { border: 1px solid var(--mint); border-radius: var(--r-card); padding: 22px; margin: 0 0 32px; background: rgba(125, 184, 168, 0.08); }
+  .r21-ok h3 { margin-bottom: 8px; }
+  .r21-ok p { color: var(--soft); margin: 0 0 14px; }
+  .r21-ok .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  @media (max-width: 960px) {
+    .r21-grid { grid-template-columns: 1fr; gap: 30px; }
+    .r21-cover { max-width: 420px; width: 100%; margin: 0 auto; }
+  }
+  @media (max-width: 640px) { .r21-who { grid-template-columns: 1fr; } .r21-ok .actions .btn { width: 100%; } }
 </style>
 <script>document.documentElement.classList.add("js");</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "__WEB_URL__/#website", "url": "__WEB_URL__/", "name": "NiuBision", "inLanguage": "es-PR", "publisher": {"@id": "__WEB_URL__/#business"}}, {"@type": "WebPage", "@id": "__WEB_URL__/#webpage", "url": "__WEB_URL__/", "name": "Entrenador personal en Arecibo y online | NiuBision", "description": "Entrenamiento personal en Arecibo y coaching online con Miguel Morales (DRD 9798-3322359). Evaluación 40 min: 43.49 USD, IVU incluido.", "inLanguage": "es-PR", "isPartOf": {"@id": "__WEB_URL__/#website"}, "about": {"@id": "__WEB_URL__/#business"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "__WEB_URL__/assets/og.jpg", "width": 1200, "height": 630}}, {"@type": "Person", "@id": "__WEB_URL__/#miguel", "name": "Miguel Morales", "jobTitle": "Entrenador personal", "description": "Veterano del Ejército de EE. UU. Más de diez años de experiencia. Certificado por el DRD, licencia 9798-3322359.", "image": "__WEB_URL__/assets/miguel-2026b-825.jpg", "worksFor": {"@id": "__WEB_URL__/#business"}, "hasCredential": {"@type": "EducationalOccupationalCredential", "credentialCategory": "license", "name": "Licencia de entrenador personal", "identifier": "9798-3322359", "recognizedBy": {"@type": "GovernmentOrganization", "name": "Departamento de Recreación y Deportes de Puerto Rico (DRD)"}}, "homeLocation": {"@type": "Place", "name": "Arecibo, Puerto Rico"}, "sameAs": ["https://www.facebook.com/61553061513345", "https://www.instagram.com/niubision/"]}, {"@type": ["HealthAndBeautyBusiness", "LocalBusiness", "ProfessionalService"], "@id": "__WEB_URL__/#business", "name": "NiuBision", "legalName": "Miguel Morales", "url": "__WEB_URL__/", "logo": "__WEB_URL__/assets/logo.png", "image": ["__WEB_URL__/assets/og.jpg", "__WEB_URL__/assets/miguel-2026b-825.jpg"], "description": "Entrenamiento personal en Arecibo y coaching online en Puerto Rico.", "slogan": "Visión brutal. Trabajo real.", "areaServed": [{"@type": "City", "name": "Arecibo"}, {"@type": "AdministrativeArea", "name": "Puerto Rico", "description": "Coaching en línea"}], "address": {"@type": "PostalAddress", "addressLocality": "Arecibo", "addressRegion": "PR", "addressCountry": "US"}, "founder": {"@id": "__WEB_URL__/#miguel"}, "employee": {"@id": "__WEB_URL__/#miguel"}, "telephone": "+17874544038", "email": "niubision@gmail.com", "contactPoint": {"@type": "ContactPoint", "contactType": "customer service", "telephone": "+17874544038", "email": "niubision@gmail.com", "url": "https://wa.me/17874544038", "areaServed": ["Arecibo", "PR"], "availableLanguage": ["es"]}, "sameAs": ["https://www.facebook.com/61553061513345", "https://www.instagram.com/niubision/"], "priceRange": "13.38–602.10 USD", "paymentAccepted": "__PAY_LD__", "currenciesAccepted": "USD", "knowsLanguage": "es", "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Planes NiuBision", "itemListElement": [{"@type": "Offer", "url": "__WEB_URL__/#planes", "itemOffered": {"@type": "Service", "name": "Coaching online", "serviceType": "Coaching de entrenamiento en línea", "provider": {"@id": "__WEB_URL__/#business"}, "availableChannel": {"@type": "ServiceChannel", "name": "App NiuBision", "serviceUrl": "__APP_URL__/", "availableLanguage": "es"}, "description": "Plan escrito, la sesión del día en la app y revisión del entrenador, según el plan (Base 108.16, Estándar 143.84, Premium 219.66 USD al mes, IVU incluido).", "@id": "__WEB_URL__/#coaching"}}, {"@type": "Offer", "price": "43.49", "priceCurrency": "USD", "url": "__WEB_URL__/#planes", "availability": "https://schema.org/InStock", "itemOffered": {"@type": "Service", "name": "Evaluación de 40 minutos", "serviceType": "Entrenamiento personal", "provider": {"@id": "__WEB_URL__/#business"}, "areaServed": {"@type": "City", "name": "Arecibo"}}}, {"@type": "Offer", "price": "108.16", "priceCurrency": "USD", "url": "__WEB_URL__/#planes", "availability": "https://schema.org/InStock", "itemOffered": {"@type": "Service", "name": "NiuBision Base", "serviceType": "Entrenamiento personal", "provider": {"@id": "__WEB_URL__/#business"}, "areaServed": {"@type": "AdministrativeArea", "name": "Puerto Rico"}}, "priceSpecification": {"@type": "UnitPriceSpecification", "price": "108.16", "priceCurrency": "USD", "unitCode": "MON", "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitCode": "MON"}}}, {"@type": "Offer", "price": "143.84", "priceCurrency": "USD", "url": "__WEB_URL__/#planes", "availability": "https://schema.org/InStock", "itemOffered": {"@type": "Service", "name": "NiuBision Estándar", "serviceType": "Entrenamiento personal", "provider": {"@id": "__WEB_URL__/#business"}, "areaServed": {"@type": "AdministrativeArea", "name": "Puerto Rico"}}, "priceSpecification": {"@type": "UnitPriceSpecification", "price": "143.84", "priceCurrency": "USD", "unitCode": "MON", "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitCode": "MON"}}}, {"@type": "Offer", "price": "219.66", "priceCurrency": "USD", "url": "__WEB_URL__/#planes", "availability": "https://schema.org/InStock", "itemOffered": {"@type": "Service", "name": "NiuBision Premium", "serviceType": "Entrenamiento personal", "provider": {"@id": "__WEB_URL__/#business"}, "areaServed": {"@type": "AdministrativeArea", "name": "Puerto Rico"}}, "priceSpecification": {"@type": "UnitPriceSpecification", "price": "219.66", "priceCurrency": "USD", "unitCode": "MON", "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitCode": "MON"}}}, {"@type": "Offer", "price": "389.14", "priceCurrency": "USD", "url": "__WEB_URL__/#planes", "availability": "https://schema.org/InStock", "itemOffered": {"@type": "Service", "name": "Estándar · 12 semanas", "serviceType": "Entrenamiento personal", "provider": {"@id": "__WEB_URL__/#business"}, "areaServed": {"@type": "AdministrativeArea", "name": "Puerto Rico"}}}, {"@type": "Offer", "price": "589.84", "priceCurrency": "USD", "url": "__WEB_URL__/#planes", "availability": "https://schema.org/InStock", "itemOffered": {"@type": "Service", "name": "Premium · 12 semanas", "serviceType": "Entrenamiento personal", "provider": {"@id": "__WEB_URL__/#business"}, "areaServed": {"@type": "AdministrativeArea", "name": "Puerto Rico"}}}, {"@type": "Offer", "price": "61.33", "priceCurrency": "USD", "url": "__WEB_URL__/#planes", "availability": "https://schema.org/InStock", "itemOffered": {"@type": "Service", "name": "Sesión en gimnasio (55 minutos)", "serviceType": "Entrenamiento personal", "provider": {"@id": "__WEB_URL__/#business"}, "areaServed": {"@type": "City", "name": "Arecibo"}}}, {"@type": "Offer", "price": "13.38", "priceCurrency": "USD", "url": "__WEB_URL__/#planes", "availability": "https://schema.org/InStock", "itemOffered": {"@type": "Service", "name": "Armado de rutina", "serviceType": "Entrenamiento personal", "provider": {"@id": "__WEB_URL__/#business"}, "areaServed": {"@type": "AdministrativeArea", "name": "Puerto Rico"}}}, {"@type": "Offer", "name": "Coaching online · Base", "price": "108.16", "priceCurrency": "USD", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "108.16", "priceCurrency": "USD", "unitCode": "MON", "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitCode": "MON"}}, "url": "__WEB_URL__/#planes", "itemOffered": {"@id": "__WEB_URL__/#coaching"}}, {"@type": "Offer", "name": "Coaching online · Estándar", "price": "143.84", "priceCurrency": "USD", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "143.84", "priceCurrency": "USD", "unitCode": "MON", "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitCode": "MON"}}, "url": "__WEB_URL__/#planes", "itemOffered": {"@id": "__WEB_URL__/#coaching"}}, {"@type": "Offer", "name": "Coaching online · Premium", "price": "219.66", "priceCurrency": "USD", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "219.66", "priceCurrency": "USD", "unitCode": "MON", "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitCode": "MON"}}, "url": "__WEB_URL__/#planes", "itemOffered": {"@id": "__WEB_URL__/#coaching"}}]}}, {"@type": "FAQPage", "@id": "__WEB_URL__/#faq", "inLanguage": "es-PR", "isPartOf": {"@id": "__WEB_URL__/#webpage"}, "mainEntity": [{"@type": "Question", "name": "¿Tengo que crear una cuenta con correo?", "acceptedAnswer": {"@type": "Answer", "text": "Para el coaching en niubision.app (NB Coaching): después del pago recibe un código de 6 dígitos; toque Entrar y escríbalo. En NiuBision Fitness Workouts (NB Workouts) el primer entrenamiento es sin cuenta; para guardar su progreso usa su email, un código de 6 dígitos y, si quiere, Face ID o passkeys."}}, {"@type": "Question", "name": "¿Puedo preguntar antes de pagar?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Escriba por WhatsApp. Hay una llamada de 20 minutos sin costo si solo quiere preguntar."}}, {"@type": "Question", "name": "¿Cómo se paga? ¿Hay IVU?", "acceptedAnswer": {"@type": "Answer", "text": "__PAY_FAQ__. El número que ve es el que paga: precio final con el IVU de Puerto Rico (11.5 %) ya incluido. El recibo separa base e IVU. NiuBision no guarda tarjetas."}}, {"@type": "Question", "name": "¿Puedo cancelar?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Los planes mensuales se renuevan mes a mes hasta aviso, y se terminan con aviso escrito de 7 días. Lo ya prestado no se reembolsa."}}, {"@type": "Question", "name": "¿Base incluye check-in o corrección de técnica?", "acceptedAnswer": {"@type": "Answer", "text": "No. Base trae el plan escrito, un ajuste al mes y mensajes en 24 a 48 horas. El check-in semanal y la corrección de técnica (usted envía su video) empiezan en Estándar. NiuBision no graba videos ni audio de ejercicios."}}, {"@type": "Question", "name": "¿Qué pasa antes de empezar?", "acceptedAnswer": {"@type": "Answer", "text": "Firma el relevo y el cuestionario de salud en la app. Van antes del contrato y del pago."}}, {"@type": "Question", "name": "¿El pack presencial caduca?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. El pack de 8 sesiones caduca a las 8 semanas y el de 12 a las 10 semanas. Para reprogramar, avise con al menos 12 horas."}}]}, {"@type": "WebApplication", "@id": "__NFW_URL__/#app", "name": "NiuBision Fitness Workouts", "url": "__NFW_URL__/", "applicationCategory": "HealthApplication", "operatingSystem": "Web (PWA)", "inLanguage": "es-PR", "publisher": {"@id": "__WEB_URL__/#business"}, "offers": [{"@type": "Offer", "name": "Gratis", "price": "0", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Premium mensual", "price": "11.14", "priceCurrency": "USD", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "11.14", "priceCurrency": "USD", "unitCode": "MON", "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitCode": "MON"}}}, {"@type": "Offer", "name": "Premium anual", "price": "66.89", "priceCurrency": "USD", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "66.89", "priceCurrency": "USD", "unitCode": "ANN"}}, {"@type": "Offer", "name": "Coaching con entrenador · desde, al mes", "price": "143.84", "priceCurrency": "USD", "url": "__WEB_URL__/#planes", "itemOffered": {"@id": "__WEB_URL__/#coaching"}}], "description": "Programas de entrenamiento en español con progresión automática. Empiece gratis; Premium mensual o anual.", "isPartOf": {"@id": "__WEB_URL__/#website"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "__WEB_URL__/#website", "url": "__WEB_URL__/", "name": "NiuBision", "inLanguage": "es-PR", "publisher": {"@id": "__WEB_URL__/#business"}}, {"@type": "WebPage", "@id": "__WEB_URL__/#webpage", "url": "__WEB_URL__/", "name": "Entrenador personal en Arecibo y online | NiuBision", "description": "Entrenamiento personal en Arecibo y coaching online con Miguel Morales (DRD 9798-3322359). Evaluación 40 min: 43.49 USD, IVU incluido.", "inLanguage": "es-PR", "isPartOf": {"@id": "__WEB_URL__/#website"}, "about": {"@id": "__WEB_URL__/#business"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "__WEB_URL__/assets/og.jpg", "width": 1200, "height": 630}}, {"@type": "Person", "@id": "__WEB_URL__/#miguel", "name": "Miguel Morales", "jobTitle": "Entrenador personal", "description": "Veterano del Ejército de EE. UU. Más de diez años de experiencia. Certificado por el DRD, licencia 9798-3322359.", "image": "__WEB_URL__/assets/miguel-2026b-825.jpg", "worksFor": {"@id": "__WEB_URL__/#business"}, "hasCredential": {"@type": "EducationalOccupationalCredential", "credentialCategory": "license", "name": "Licencia de entrenador personal", "identifier": "9798-3322359", "recognizedBy": {"@type": "GovernmentOrganization", "name": "Departamento de Recreación y Deportes de Puerto Rico (DRD)"}}, "homeLocation": {"@type": "Place", "name": "Arecibo, Puerto Rico"}, "sameAs": ["https://www.facebook.com/61553061513345", "https://www.instagram.com/niubision/"]}, {"@type": ["HealthAndBeautyBusiness", "LocalBusiness", "ProfessionalService"], "@id": "__WEB_URL__/#business", "name": "NiuBision", "legalName": "Miguel Morales", "url": "__WEB_URL__/", "logo": "__WEB_URL__/assets/logo.png", "image": ["__WEB_URL__/assets/og.jpg", "__WEB_URL__/assets/miguel-2026b-825.jpg"], "description": "Entrenamiento personal en Arecibo y coaching online en Puerto Rico.", "slogan": "Visión brutal. Trabajo real.", "areaServed": [{"@type": "City", "name": "Arecibo"}, {"@type": "AdministrativeArea", "name": "Puerto Rico", "description": "Coaching en línea"}], "address": {"@type": "PostalAddress", "addressLocality": "Arecibo", "addressRegion": "PR", "addressCountry": "US"}, "founder": {"@id": "__WEB_URL__/#miguel"}, "employee": {"@id": "__WEB_URL__/#miguel"}, "telephone": "+17874544038", "email": "niubision@gmail.com", "contactPoint": {"@type": "ContactPoint", "contactType": "customer service", "telephone": "+17874544038", "email": "niubision@gmail.com", "url": "https://wa.me/17874544038", "areaServed": ["Arecibo", "PR"], "availableLanguage": ["es"]}, "sameAs": ["https://www.facebook.com/61553061513345", "https://www.instagram.com/niubision/"], "priceRange": "13.38–602.10 USD", "paymentAccepted": "__PAY_LD__", "currenciesAccepted": "USD", "knowsLanguage": "es", "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Planes NiuBision", "itemListElement": [{"@type": "Offer", "url": "__WEB_URL__/#planes", "itemOffered": {"@type": "Service", "name": "Coaching online", "serviceType": "Coaching de entrenamiento en línea", "provider": {"@id": "__WEB_URL__/#business"}, "availableChannel": {"@type": "ServiceChannel", "name": "App NiuBision", "serviceUrl": "__APP_URL__/", "availableLanguage": "es"}, "description": "Plan escrito, la sesión del día en la app y revisión del entrenador, según el plan (Base 108.16, Estándar 143.84, Premium 219.66 USD al mes, IVU incluido).", "@id": "__WEB_URL__/#coaching"}}, {"@type": "Offer", "price": "43.49", "priceCurrency": "USD", "url": "__WEB_URL__/#planes", "availability": "https://schema.org/InStock", "itemOffered": {"@type": "Service", "name": "Evaluación de 40 minutos", "serviceType": "Entrenamiento personal", "provider": {"@id": "__WEB_URL__/#business"}, "areaServed": {"@type": "City", "name": "Arecibo"}}}, {"@type": "Offer", "price": "108.16", "priceCurrency": "USD", "url": "__WEB_URL__/#planes", "availability": "https://schema.org/InStock", "itemOffered": {"@type": "Service", "name": "NiuBision Base", "serviceType": "Entrenamiento personal", "provider": {"@id": "__WEB_URL__/#business"}, "areaServed": {"@type": "AdministrativeArea", "name": "Puerto Rico"}}, "priceSpecification": {"@type": "UnitPriceSpecification", "price": "108.16", "priceCurrency": "USD", "unitCode": "MON", "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitCode": "MON"}}}, {"@type": "Offer", "price": "143.84", "priceCurrency": "USD", "url": "__WEB_URL__/#planes", "availability": "https://schema.org/InStock", "itemOffered": {"@type": "Service", "name": "NiuBision Estándar", "serviceType": "Entrenamiento personal", "provider": {"@id": "__WEB_URL__/#business"}, "areaServed": {"@type": "AdministrativeArea", "name": "Puerto Rico"}}, "priceSpecification": {"@type": "UnitPriceSpecification", "price": "143.84", "priceCurrency": "USD", "unitCode": "MON", "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitCode": "MON"}}}, {"@type": "Offer", "price": "219.66", "priceCurrency": "USD", "url": "__WEB_URL__/#planes", "availability": "https://schema.org/InStock", "itemOffered": {"@type": "Service", "name": "NiuBision Premium", "serviceType": "Entrenamiento personal", "provider": {"@id": "__WEB_URL__/#business"}, "areaServed": {"@type": "AdministrativeArea", "name": "Puerto Rico"}}, "priceSpecification": {"@type": "UnitPriceSpecification", "price": "219.66", "priceCurrency": "USD", "unitCode": "MON", "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitCode": "MON"}}}, {"@type": "Offer", "price": "389.14", "priceCurrency": "USD", "url": "__WEB_URL__/#planes", "availability": "https://schema.org/InStock", "itemOffered": {"@type": "Service", "name": "Estándar · 12 semanas", "serviceType": "Entrenamiento personal", "provider": {"@id": "__WEB_URL__/#business"}, "areaServed": {"@type": "AdministrativeArea", "name": "Puerto Rico"}}}, {"@type": "Offer", "price": "589.84", "priceCurrency": "USD", "url": "__WEB_URL__/#planes", "availability": "https://schema.org/InStock", "itemOffered": {"@type": "Service", "name": "Premium · 12 semanas", "serviceType": "Entrenamiento personal", "provider": {"@id": "__WEB_URL__/#business"}, "areaServed": {"@type": "AdministrativeArea", "name": "Puerto Rico"}}}, {"@type": "Offer", "price": "61.33", "priceCurrency": "USD", "url": "__WEB_URL__/#planes", "availability": "https://schema.org/InStock", "itemOffered": {"@type": "Service", "name": "Sesión en gimnasio (55 minutos)", "serviceType": "Entrenamiento personal", "provider": {"@id": "__WEB_URL__/#business"}, "areaServed": {"@type": "City", "name": "Arecibo"}}}, {"@type": "Offer", "price": "13.38", "priceCurrency": "USD", "url": "__WEB_URL__/#planes", "availability": "https://schema.org/InStock", "itemOffered": {"@type": "Service", "name": "Armado de rutina", "serviceType": "Entrenamiento personal", "provider": {"@id": "__WEB_URL__/#business"}, "areaServed": {"@type": "AdministrativeArea", "name": "Puerto Rico"}}}, {"@type": "Offer", "name": "Coaching online · Base", "price": "108.16", "priceCurrency": "USD", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "108.16", "priceCurrency": "USD", "unitCode": "MON", "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitCode": "MON"}}, "url": "__WEB_URL__/#planes", "itemOffered": {"@id": "__WEB_URL__/#coaching"}}, {"@type": "Offer", "name": "Coaching online · Estándar", "price": "143.84", "priceCurrency": "USD", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "143.84", "priceCurrency": "USD", "unitCode": "MON", "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitCode": "MON"}}, "url": "__WEB_URL__/#planes", "itemOffered": {"@id": "__WEB_URL__/#coaching"}}, {"@type": "Offer", "name": "Coaching online · Premium", "price": "219.66", "priceCurrency": "USD", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "219.66", "priceCurrency": "USD", "unitCode": "MON", "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitCode": "MON"}}, "url": "__WEB_URL__/#planes", "itemOffered": {"@id": "__WEB_URL__/#coaching"}}, {"@type": "Offer", "name": "Reto 21 días — No esperes a enero", "price": "19.00", "priceCurrency": "USD", "url": "__WEB_URL__/#reto-21-dias", "availability": "https://schema.org/InStock", "itemOffered": {"@type": "Product", "name": "Reto 21 días — No esperes a enero", "description": "21 días de estándar en diciembre: guía PDF de 10 páginas + tracker imprimible + seguimiento días 1, 7, 14 y 21.", "brand": {"@id": "__WEB_URL__/#business"}}}]}}, {"@type": "FAQPage", "@id": "__WEB_URL__/#faq", "inLanguage": "es-PR", "isPartOf": {"@id": "__WEB_URL__/#webpage"}, "mainEntity": [{"@type": "Question", "name": "¿Tengo que crear una cuenta con correo?", "acceptedAnswer": {"@type": "Answer", "text": "Para el coaching en niubision.app (NB Coaching): después del pago recibe un código de 6 dígitos; toque Entrar y escríbalo. En NiuBision Fitness Workouts (NB Workouts) el primer entrenamiento es sin cuenta; para guardar su progreso usa su email, un código de 6 dígitos y, si quiere, Face ID o passkeys."}}, {"@type": "Question", "name": "¿Puedo preguntar antes de pagar?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Escriba por WhatsApp. Hay una llamada de 20 minutos sin costo si solo quiere preguntar."}}, {"@type": "Question", "name": "¿Cómo se paga? ¿Hay IVU?", "acceptedAnswer": {"@type": "Answer", "text": "__PAY_FAQ__. El número que ve es el que paga: precio final con el IVU de Puerto Rico (11.5 %) ya incluido. El recibo separa base e IVU. NiuBision no guarda tarjetas."}}, {"@type": "Question", "name": "¿Puedo cancelar?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Los planes mensuales se renuevan mes a mes hasta aviso, y se terminan con aviso escrito de 7 días. Lo ya prestado no se reembolsa."}}, {"@type": "Question", "name": "¿Base incluye check-in o corrección de técnica?", "acceptedAnswer": {"@type": "Answer", "text": "No. Base trae el plan escrito, un ajuste al mes y mensajes en 24 a 48 horas. El check-in semanal y la corrección de técnica (usted envía su video) empiezan en Estándar. NiuBision no graba videos ni audio de ejercicios."}}, {"@type": "Question", "name": "¿Qué pasa antes de empezar?", "acceptedAnswer": {"@type": "Answer", "text": "Firma el relevo y el cuestionario de salud en la app. Van antes del contrato y del pago."}}, {"@type": "Question", "name": "¿El pack presencial caduca?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. El pack de 8 sesiones caduca a las 8 semanas y el de 12 a las 10 semanas. Para reprogramar, avise con al menos 12 horas."}}]}, {"@type": "WebApplication", "@id": "__NFW_URL__/#app", "name": "NiuBision Fitness Workouts", "url": "__NFW_URL__/", "applicationCategory": "HealthApplication", "operatingSystem": "Web (PWA)", "inLanguage": "es-PR", "publisher": {"@id": "__WEB_URL__/#business"}, "offers": [{"@type": "Offer", "name": "Gratis", "price": "0", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Premium mensual", "price": "11.14", "priceCurrency": "USD", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "11.14", "priceCurrency": "USD", "unitCode": "MON", "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitCode": "MON"}}}, {"@type": "Offer", "name": "Premium anual", "price": "66.89", "priceCurrency": "USD", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "66.89", "priceCurrency": "USD", "unitCode": "ANN"}}, {"@type": "Offer", "name": "Coaching con entrenador · desde, al mes", "price": "143.84", "priceCurrency": "USD", "url": "__WEB_URL__/#planes", "itemOffered": {"@id": "__WEB_URL__/#coaching"}}], "description": "Programas de entrenamiento en español con progresión automática. Empiece gratis; Premium mensual o anual.", "isPartOf": {"@id": "__WEB_URL__/#website"}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -972,6 +1019,90 @@
 
       <p class="terms"><b>Cómo contratar.</b> En niubision.app toque Entrar o abra Planes en la app. Ahí firma el relevo y el contrato, y paga.</p>
       <p class="terms"><b>Renovación y cancelación.</b> Los planes mensuales se renuevan mes a mes hasta aviso. Cualquiera de las partes puede terminar con aviso escrito de 7 días. Lo ya prestado no se reembolsa. Los planes de 12 semanas empiezan el día del pago y no se prorratean. Pago por adelantado con PayPal o ATH Móvil<span data-stripe hidden>, o tarjeta (Stripe)</span>; NiuBision no guarda tarjetas. <a class="textlink" href="/cancelacion">Política de cancelación y reembolsos</a>.</p>
+      <p class="terms"><b>Reto 21 días.</b> El coaching y las sesiones presenciales u online ya prestados no se reembolsan. Para el producto digital <i>Reto 21 días — No esperes a enero</i> aplica la Garantía del estándar de 14 días desde la compra: escriba a <a href="mailto:niubision@gmail.com">niubision@gmail.com</a> o por WhatsApp al <a href="https://wa.me/17874544038">787-454-4038</a> y se le devuelve el dinero.</p>
+    </div>
+  </section>
+
+  <!-- Reto 21 días. Copy: hoja de ventas aprobada por Miguel, palabra por palabra. -->
+  <section class="block reto21" id="reto-21-dias" aria-labelledby="r21-h">
+    <div class="wrap">
+      <div class="r21-ok" id="r21Ok" hidden aria-live="polite">
+        <h3>Pago recibido. Tu Día 1 es hoy.</h3>
+        <p id="r21OkMsg">Estamos confirmando tu pago con Stripe…</p>
+        <div class="actions" id="r21OkActions" hidden>
+          <a class="btn btn-primary" id="r21Guia" href="#" rel="nofollow">Descargar la guía (PDF)</a>
+          <a class="btn btn-line" id="r21Tracker" href="#" rel="nofollow">Descargar el tracker (PDF)</a>
+        </div>
+      </div>
+      <div class="r21-grid">
+        <figure class="r21-cover reveal" aria-label="Portada del Reto 21 días">
+          <div class="r21-type" aria-hidden="true">
+            <span class="k">NiuBision · Diciembre</span>
+            <span class="n">21<small>días</small></span>
+            <span class="t">No esperes <em>a enero.</em></span>
+            <span class="b">Visión brutal. Trabajo real.</span>
+          </div>
+          <!--RETO21_COVER-->
+        </figure>
+        <div class="r21-body reveal">
+          <p class="eyebrow">Nuevo · Para empezar solo</p>
+          <h2 id="r21-h">Reto 21 días — No esperes a enero</h2>
+          <p class="lede">Diciembre también cuenta. Tres sesiones de 30 minutos por semana, un hábito diario y la mente bajo control, con un entrenador licenciado en Puerto Rico.</p>
+          <div class="r21-promise">
+            <p>La mayoría espera a enero y llega a enero igual, solo que con más culpa. Este reto te da 21 días de estándar para llegar a enero con ritmo, fuerza y un sistema que ya funciona, en vez de empezar de cero con una resolución.</p>
+            <p>Sin castigar el cuerpo. Sin perfección. Sin renunciar a la comida de diciembre. Trabajo real, ajustado a tu vida real.</p>
+            <p><b>Si cumples el 80% de los 21 días, ganas el reto.</b> No te prometemos kilos ni centímetros: te prometemos un plan claro, seguro y ejecutable, y la evidencia de que cumples.</p>
+          </div>
+          <div class="r21-who">
+            <div>
+              <h3>Para quién es</h3>
+              <ul>
+                <li>Personas ocupadas que dicen «en enero empiezo» y saben que enero no arregla nada solo.</li>
+                <li>Quien entrena a ratos y quiere ritmo sin vivir en el gimnasio: 30 minutos, 3 veces por semana.</li>
+                <li>Quien quiere disfrutar diciembre (lechón, pasteles, tembleque) sin perder el control ni la culpa.</li>
+                <li>Principiantes que necesitan estructura segura e intermedios que necesitan constancia.</li>
+                <li>Casa o gimnasio: cada sesión trae ambas versiones.</li>
+              </ul>
+            </div>
+            <div class="no">
+              <h3>Para quién NO es</h3>
+              <ul>
+                <li>Quien busca una dieta extrema, bajar 10 libras en 3 semanas o un atajo. Aquí no hay humo.</li>
+                <li>Quien necesita rehabilitación o tiene una condición médica sin atender: primero tu médico.</li>
+                <li>Quien quiere que alguien entrene por él. El estándar lo ejecutas tú; el plan te lo da Miguel.</li>
+              </ul>
+            </div>
+          </div>
+          <h3 style="margin-bottom:10px">Qué incluye</h3>
+          <ol class="r21-inc">
+            <li><b>Guía principal en PDF (10 páginas)</b> — promesa, reglas del estándar, niveles principiante/intermedio, técnica segura y el plan completo.</li>
+            <li><b>Plan día por día de 21 días</b> — entrenamiento, un hábito diario y una línea de mente por día.</li>
+            <li><b>3 sesiones de fuerza de ~30 minutos</b> — (A, B y C) con versión casa y versión gimnasio de cada ejercicio.</li>
+            <li><b>Guía de comida de diciembre sin culpa</b> — proteína primero, 80/20 y protocolo simple para días de fiesta.</li>
+            <li><b>Tracker imprimible de 21 días</b> — marcas, racha visible y cierre semanal honesto.</li>
+            <li><b>Protocolo «si fallas un día»</b> — cómo retomar sin castigo ni abandono.</li>
+            <li><b>Mensajes de seguimiento</b> — en los días 1, 7, 14 y 21 para sostener el estándar.</li>
+          </ol>
+          <div class="r21-buy">
+            <div class="r21-price"><b>$19 USD</b><span>Lanzamiento</span><s>$27 USD</s><span>Precio regular</span></div>
+            <p class="note">Pago único con tarjeta en Stripe (IVU incluido). Descarga inmediata. Tuyo para siempre, repítelo cuando quieras.</p>
+            <button type="button" class="btn btn-primary" id="r21Buy">Empieza hoy — $19</button>
+            <p class="r21-support">Enero va a llegar igual. La pregunta es si llegas esperando o llegas con 21 días de estándar encima.</p>
+            <p class="err" id="r21Err" hidden></p>
+          </div>
+          <p class="r21-guarantee"><b>Garantía del estándar (14 días):</b> si en los primeros 14 días sientes que el reto no es para ti, escribe y te devolvemos tu dinero, sin preguntas ni formularios eternos. El riesgo lo ponemos nosotros; el trabajo lo pones tú.</p>
+          <div class="faq">
+            <details><summary>¿Necesito gimnasio o equipo?</summary><p>No. Cada ejercicio tiene versión en casa sin equipo (mochila, botellas, tu peso corporal) y versión en gimnasio si lo tienes.</p></details>
+            <details><summary>¿Cuánto tiempo toma al día?</summary><p>Días de sesión: ~30 minutos. Días alternos: caminata de 20–30 minutos o movilidad de 10. El hábito y la línea de mente: 2 minutos.</p></details>
+            <details><summary>¿Sirve si soy principiante total?</summary><p>Sí. La guía trae dosis de principiante (2 series, esfuerzo moderado) y técnica en una línea por ejercicio. Si llevas mucho tiempo sin moverte o tienes una condición de salud, consulta a tu médico antes de empezar.</p></details>
+            <details><summary>¿Tengo que dejar la comida de diciembre?</summary><p>No. La guía enseña orden, no renuncia: proteína primero, 80/20 y un protocolo para días de fiesta. Disfrutas sin perder el ritmo.</p></details>
+            <details><summary>¿Y si fallo un día?</summary><p>La regla del reto: mañana ejecutas el día que toca, sin doble sesión ni castigo. La meta es 17 de 21 días. No perfecto: presente.</p></details>
+            <details><summary>¿Cuándo empiezo?</summary><p>El Día 1 es el día que tú decidas. No el lunes. No enero. Hoy cuenta.</p></details>
+            <details><summary>¿Cómo recibo el reto?</summary><p>Descarga inmediata en PDF al completar la compra, más el tracker imprimible. Lo lees en el teléfono o lo imprimes.</p></details>
+            <details><summary>¿Esto sustituye coaching personalizado?</summary><p>No. Es un plan general de fitness y bienestar. Si luego quieres dirección personal ajustada a tu cuerpo y tu horario, en niubision.com está la ruta.</p></details>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1001,7 +1132,7 @@
         <details><summary>¿Tengo que crear una cuenta con correo?</summary><p>Para el coaching en niubision.app (NB Coaching): después del pago recibe un código de 6 dígitos; toque Entrar y escríbalo. En NiuBision Fitness Workouts (NB Workouts) el primer entrenamiento es sin cuenta; para guardar su progreso usa su email, un código de 6 dígitos y, si quiere, Face ID o passkeys.</p></details>
         <details><summary>¿Puedo preguntar antes de pagar?</summary><p>Sí. Escriba por WhatsApp. Hay una llamada de 20 minutos sin costo si solo quiere preguntar.</p></details>
         <details><summary>¿Cómo se paga? ¿Hay IVU?</summary><p>PayPal o ATH Móvil<span data-stripe hidden>, o tarjeta por Stripe</span>. El número que ve es el que paga: precio final con el IVU de Puerto Rico (11.5 %) ya incluido. El recibo separa base e IVU. NiuBision no guarda tarjetas.</p></details>
-        <details><summary>¿Puedo cancelar?</summary><p>Sí. Los planes mensuales se renuevan mes a mes hasta aviso, y se terminan con aviso escrito de 7 días. Lo ya prestado no se reembolsa.</p></details>
+        <details><summary>¿Puedo cancelar?</summary><p>Sí. Los planes mensuales se renuevan mes a mes hasta aviso, y se terminan con aviso escrito de 7 días. Lo ya prestado no se reembolsa. El coaching y las sesiones presenciales u online ya prestados no se reembolsan. Para el producto digital <i>Reto 21 días — No esperes a enero</i> aplica la Garantía del estándar de 14 días desde la compra: escriba a <a href="mailto:niubision@gmail.com">niubision@gmail.com</a> o por WhatsApp al <a href="https://wa.me/17874544038">787-454-4038</a> y se le devuelve el dinero.</p></details>
         <details><summary>¿Base incluye check-in o corrección de técnica?</summary><p>No. Base trae el plan escrito, un ajuste al mes y mensajes en 24 a 48 horas. El check-in semanal y la corrección de técnica (usted envía su video) empiezan en Estándar. NiuBision no graba videos ni audio de ejercicios.</p></details>
         <details><summary>¿Qué pasa antes de empezar?</summary><p>Firma el relevo y el cuestionario de salud en la app. Van antes del contrato y del pago.</p></details>
         <details><summary>¿El pack presencial caduca?</summary><p>Sí. El pack de 8 sesiones caduca a las 8 semanas y el de 12 a las 10 semanas. Para reprogramar, avise con al menos 12 horas.</p></details>
@@ -1183,5 +1314,48 @@
   }).catch(function () {});
 })();
 </script>
+<script>
+/* Reto 21 días: checkout de Stripe y descarga inmediata al volver (?reto21=ok&session_id=...). */
+(function () {
+  var API = "__API_URL__";
+  var buy = document.getElementById("r21Buy"), err = document.getElementById("r21Err");
+  function showErr(m) { if (err) { err.textContent = m; err.hidden = false; } }
+  if (buy) buy.addEventListener("click", function () {
+    buy.disabled = true; if (err) err.hidden = true;
+    fetch(API + "/reto21/checkout", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: "{}" })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (x) { if (x.ok && x.j && /^https:\/\/checkout\.stripe\.com\//.test(x.j.url || "")) { location.href = x.j.url; return; } throw new Error((x.j && x.j.error) || "error"); })
+      .catch(function () { buy.disabled = false; showErr("No se pudo abrir el pago. Intenta de nuevo o escribe por WhatsApp al 787-454-4038."); });
+  });
+  var q = new URLSearchParams(location.search);
+  var sid = q.get("session_id") || "";
+  if (q.get("reto21") !== "ok" || !/^cs_(test|live)_[A-Za-z0-9]+$/.test(sid)) return;
+  var box = document.getElementById("r21Ok"), msg = document.getElementById("r21OkMsg"), acts = document.getElementById("r21OkActions");
+  if (!box) return;
+  box.hidden = false;
+  setTimeout(function () { var s = document.getElementById("reto-21-dias"); if (s && s.scrollIntoView) s.scrollIntoView({ block: "start" }); }, 50);
+  var tries = 0;
+  (function poll() {
+    tries++;
+    fetch(API + "/reto21/order?session_id=" + encodeURIComponent(sid), { headers: { Accept: "application/json" }, cache: "no-store" })
+      .then(function (r) { return r.json().then(function (j) { return { s: r.status, j: j }; }); })
+      .then(function (x) {
+        if (x.s === 200 && x.j && x.j.downloads) {
+          document.getElementById("r21Guia").href = x.j.downloads.guia;
+          document.getElementById("r21Tracker").href = x.j.downloads.tracker;
+          acts.hidden = false;
+          msg.textContent = "Descarga tu guía y tu tracker. También te enviamos los enlaces a " + (x.j.email || "tu correo") + ". Elige tu nivel y agenda tu primera sesión con día y hora escritos.";
+          return;
+        }
+        if (x.s === 202 && tries < 15) { setTimeout(poll, 2000); return; }
+        throw new Error("x");
+      })
+      .catch(function () {
+        if (tries < 4) { setTimeout(poll, 2500); return; }
+        msg.textContent = "Tu pago está en proceso. En unos minutos te llega un correo con la guía y el tracker. Si no llega, escribe por WhatsApp al 787-454-4038.";
+      });
+  })();
+})();
+<\/script>
 </body>
 </html>

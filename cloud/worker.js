@@ -2,6 +2,7 @@ import { handleS2S } from "./s2s.js";
 import { clientGate, isSigned, canNotifyTraining, SIGN_PROMPT } from "./status.js";
 import { dbMode, d1ReadRow, d1WriteRow } from "./db.js";
 import { sendWebPush } from "./webpush.js";
+import { createReto21Checkout, isReto21Session, upsertPaidOrder, sendStage, getOrder, downloadLinks, reto21Download, runReto21Followups, isSessionId } from "./reto21.js";
 import { stripeMode, createCheckout as stripeCheckout, verifySignature as stripeVerify, stripeApi, isFounderPlan, founderAllowed, founderLeft, FOUNDER_LIMIT } from "./stripe.js";
 const COACH_MAIL = "miguel.morales9@gmail.com";
 const LEGACY = "nb-cloud-v1";
@@ -278,7 +279,8 @@ function rlBucket(path, method) {
   if (path.indexOf("/api/log") === 0) return method === "POST" ? "log" : "auth";
   if (path === "/api/redeem" || path === "/api/receipt" || path === "/api/paid" || path === "/api/auth/me" || path === "/api/me") return "code";
   if (path === "/api/paypal" || path === "/api/stripe/webhook" || path === "/api/s2s/coaching-status") return "ipn";
-  if (path === "/api/stripe/checkout") return "pay";
+  if (path === "/api/stripe/checkout" || path === "/api/reto21/checkout") return "pay";
+  if (path === "/api/reto21/order" || path === "/api/reto21/download") return "code";
   if (path === "/api/pay" || path === "/api/lead" || path === "/api/program-request" || path === "/api/report" || path.indexOf("/api/push/") === 0 && method === "POST") return "pay";
   if (method !== "GET" && method !== "HEAD") return "write";
   return "read";
@@ -1341,6 +1343,48 @@ async function handle(req, env) {
     await putRow(env, row);
     return json({ ok: true, url: out.url, amount: out.amount, plan: out.plan });
   }
+  // ---- Reto 21 días (producto digital; ver cloud/reto21.js) ----
+  if (path === "/api/reto21/checkout" && method === "POST") {
+    const mode = stripeMode(env);
+    if (mode === "rejected") return json({ error: "Stripe solo acepta llaves de prueba aquí" }, 400);
+    if (mode === "off") return json({ error: "Pago con tarjeta no disponible" }, 501);
+    const body = await req.json().catch(() => ({}));
+    try { const out = await createReto21Checkout(env, body); return json({ ok: true, url: out.url, amount: out.amount }); }
+    catch (e) { return json({ error: e.message || "stripe_error" }, e.status === 400 ? 400 : 502); }
+  }
+  if (path === "/api/reto21/order" && method === "GET") {
+    const sid = String(url.searchParams.get("session_id") || "");
+    if (!isSessionId(sid)) return json({ error: "sesion_invalida" }, 400);
+    let order = await getOrder(env, sid);
+    if (!order) {
+      // El webhook puede llegar segundos después de volver de Stripe: se verifica directo con Stripe.
+      const mode = stripeMode(env);
+      if (mode !== "test" && mode !== "live") return json({ error: "Pago con tarjeta no disponible" }, 501);
+      let s; try { s = await stripeApi(env, "GET", "/checkout/sessions/" + encodeURIComponent(sid)); } catch (e) { return json({ error: "no_encontrado" }, 404); }
+      if (!isReto21Session(s) || !!s.livemode !== (mode === "live")) return json({ error: "no_encontrado" }, 404);
+      if (s.payment_status !== "paid") return json({ ok: false, pending: true }, 202);
+      const r = await upsertPaidOrder(env, s);
+      order = r.order;
+      if (r.created) await reto21Sold(env, order);
+    }
+    if (order.revoked) return json({ error: "acceso_revocado" }, 410);
+    const em = String(order.email || "");
+    return json({ ok: true, email: em.replace(/^(.).*(@.*)$/, "$1•••$2"), welcomeSent: !!order.sent.welcome, downloads: downloadLinks(env, order) }, 200, { "cache-control": "no-store" });
+  }
+  if (path === "/api/reto21/download" && method === "GET") {
+    const r = await reto21Download(env, String(url.searchParams.get("token") || ""), String(url.searchParams.get("file") || ""));
+    if (r.status !== 200) return json({ error: r.error }, r.status);
+    return new Response(r.body, { status: 200, headers: {
+      "content-type": "application/pdf",
+      "content-disposition": 'attachment; filename="' + r.filename + '"',
+      "cache-control": "private, no-store",
+      "x-robots-tag": "noindex, nofollow",
+      "x-content-type-options": "nosniff",
+      "x-frame-options": "DENY",
+      "referrer-policy": "no-referrer"
+    } });
+  }
+
   if (path === "/api/stripe/webhook" && method === "POST") {
     const mode = stripeMode(env);
     if ((mode !== "test" && mode !== "live") || !env.STRIPE_WEBHOOK_SECRET) return json({ error: "stripe_inactivo" }, 501);
@@ -1352,6 +1396,14 @@ async function handle(req, env) {
     if (env.STUDIO && await env.STUDIO.get(seenKey)) return json({ ok: true, duplicate: true });
     if (env.STUDIO) await env.STUDIO.put(seenKey, "1", { expirationTtl: 7 * 24 * 3600 });
     const o = (ev.data && ev.data.object) || {};
+    if (String(ev.type || "").indexOf("checkout.session.") === 0 && isReto21Session(o)) {
+      if ((ev.type === "checkout.session.completed" && o.payment_status === "paid") || ev.type === "checkout.session.async_payment_succeeded") {
+        const r = await upsertPaidOrder(env, o);
+        if (r.created) await reto21Sold(env, r.order);
+        return json({ ok: true, reto21: true, created: r.created });
+      }
+      return json({ ok: true, reto21: true, ignored: ev.type });
+    }
     const meta = o.metadata || {};
     const invoice = String(meta.invoice || o.client_reference_id || "");
     const row = await rowOf(env, "NIUBI");
@@ -1512,8 +1564,17 @@ export default {
   async scheduled(event, env, ctx) {
     try { await runDailyReminders(env, event && event.scheduledTime); }
     catch (err) { console.error(JSON.stringify({ level: "error", ev: "cron_exception", msg: String(err && err.message || err).slice(0, 300) })); }
+    try { await runReto21Followups(env, event && event.scheduledTime); }
+    catch (err) { console.error(JSON.stringify({ level: "error", ev: "cron_reto21_exception", msg: String(err && err.message || err).slice(0, 300) })); }
   }
 };
+
+// Compra nueva del Reto 21 días: bienvenida al instante (si falla, el cron la reintenta) y aviso al coach.
+async function reto21Sold(env, order) {
+  await sendStage(env, order, "welcome");
+  try { const row = await rowOf(env, "NIUBI"); await notifyCoach(env, row, "Reto 21 días vendido", (order.name || "Cliente") + " · " + order.amount + " USD", "/?view=inbox", "nb-reto21"); } catch (e) {}
+  console.log(JSON.stringify({ ev: "reto21_sold", welcome: !!order.sent.welcome, live: order.livemode }));
+}
 
 function nbIvu(total) {
   const c = Math.round(Number(String(total || "").replace(/[^\d.]/g, "")) * 100);
