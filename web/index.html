@@ -601,7 +601,8 @@
   .reto21 { background: radial-gradient(120% 80% at 85% 0%, rgba(255, 138, 31, 0.10), transparent 60%), var(--ink); }
   .r21-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 48px; align-items: start; }
   .r21-cover { position: relative; aspect-ratio: 4 / 5; border-radius: var(--r-photo); overflow: hidden; border: 1px solid var(--line-2); background: linear-gradient(160deg, var(--ink-3), var(--ink) 70%); box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45); }
-  .r21-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .r21-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  .r21-cover:has(img) .r21-type { display: none; }
   .r21-cover .r21-type { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 30px 28px; }
   .r21-type .k { font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--ember-2); font-weight: 700; }
   .r21-type .n { font-family: var(--serif); font-size: clamp(88px, 12vw, 150px); line-height: .85; letter-spacing: -0.04em; color: var(--cream); }
@@ -1018,6 +1019,7 @@
 
       <p class="terms"><b>Cómo contratar.</b> En niubision.app toque Entrar o abra Planes en la app. Ahí firma el relevo y el contrato, y paga.</p>
       <p class="terms"><b>Renovación y cancelación.</b> Los planes mensuales se renuevan mes a mes hasta aviso. Cualquiera de las partes puede terminar con aviso escrito de 7 días. Lo ya prestado no se reembolsa. Los planes de 12 semanas empiezan el día del pago y no se prorratean. Pago por adelantado con PayPal o ATH Móvil<span data-stripe hidden>, o tarjeta (Stripe)</span>; NiuBision no guarda tarjetas. <a class="textlink" href="/cancelacion">Política de cancelación y reembolsos</a>.</p>
+      <p class="terms"><b>Reto 21 días.</b> El coaching y las sesiones presenciales u online ya prestados no se reembolsan. Para el producto digital <i>Reto 21 días — No esperes a enero</i> aplica la Garantía del estándar de 14 días desde la compra: escriba a <a href="mailto:niubision@gmail.com">niubision@gmail.com</a> o por WhatsApp al <a href="https://wa.me/17874544038">787-454-4038</a> y se le devuelve el dinero.</p>
     </div>
   </section>
 
@@ -1130,7 +1132,7 @@
         <details><summary>¿Tengo que crear una cuenta con correo?</summary><p>Para el coaching en niubision.app (NB Coaching): después del pago recibe un código de 6 dígitos; toque Entrar y escríbalo. En NiuBision Fitness Workouts (NB Workouts) el primer entrenamiento es sin cuenta; para guardar su progreso usa su email, un código de 6 dígitos y, si quiere, Face ID o passkeys.</p></details>
         <details><summary>¿Puedo preguntar antes de pagar?</summary><p>Sí. Escriba por WhatsApp. Hay una llamada de 20 minutos sin costo si solo quiere preguntar.</p></details>
         <details><summary>¿Cómo se paga? ¿Hay IVU?</summary><p>PayPal o ATH Móvil<span data-stripe hidden>, o tarjeta por Stripe</span>. El número que ve es el que paga: precio final con el IVU de Puerto Rico (11.5 %) ya incluido. El recibo separa base e IVU. NiuBision no guarda tarjetas.</p></details>
-        <details><summary>¿Puedo cancelar?</summary><p>Sí. Los planes mensuales se renuevan mes a mes hasta aviso, y se terminan con aviso escrito de 7 días. Lo ya prestado no se reembolsa.</p></details>
+        <details><summary>¿Puedo cancelar?</summary><p>Sí. Los planes mensuales se renuevan mes a mes hasta aviso, y se terminan con aviso escrito de 7 días. Lo ya prestado no se reembolsa. El coaching y las sesiones presenciales u online ya prestados no se reembolsan. Para el producto digital <i>Reto 21 días — No esperes a enero</i> aplica la Garantía del estándar de 14 días desde la compra: escriba a <a href="mailto:niubision@gmail.com">niubision@gmail.com</a> o por WhatsApp al <a href="https://wa.me/17874544038">787-454-4038</a> y se le devuelve el dinero.</p></details>
         <details><summary>¿Base incluye check-in o corrección de técnica?</summary><p>No. Base trae el plan escrito, un ajuste al mes y mensajes en 24 a 48 horas. El check-in semanal y la corrección de técnica (usted envía su video) empiezan en Estándar. NiuBision no graba videos ni audio de ejercicios.</p></details>
         <details><summary>¿Qué pasa antes de empezar?</summary><p>Firma el relevo y el cuestionario de salud en la app. Van antes del contrato y del pago.</p></details>
         <details><summary>¿El pack presencial caduca?</summary><p>Sí. El pack de 8 sesiones caduca a las 8 semanas y el de 12 a las 10 semanas. Para reprogramar, avise con al menos 12 horas.</p></details>
