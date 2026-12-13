@@ -56,7 +56,7 @@ printf '/sw.js\n  Cache-Control: no-cache\n/\n  Cache-Control: no-cache\n  ! Acc
 # ---- app (own origin, root scope) ----
 cp "$root/app/app.js" "$root/app/styles.css" "$out/app/app/"
 mkdir -p "$out/app/fonts"; cp "$root/web/assets/fonts/"*.woff2 "$out/app/fonts/"   # fuentes propias (sin Google Fonts)
-for f in favicon.svg logo.png icon-*.png screenshot-phone.png screenshot-wide.png og.jpg intro-poster.jpg intro.mp4 studios.json; do
+for f in favicon.svg logo.png icon-*.png screenshot-phone.png screenshot-wide.png og.jpg studios.json; do
   [ -e "$root/$f" ] && cp "$root"/$f "$out/app/" 2>/dev/null || true
 done
 # NB_STRIPE=1 muestra «Tarjeta (Stripe)» en la app (solo cuando el Worker tenga la llave y STRIPE_LIVE_OK, con el OK de Miguel).
