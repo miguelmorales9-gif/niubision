@@ -611,7 +611,11 @@
   .r21-type .b { font-size: 13px; color: var(--muted); border-top: 1px solid var(--line-2); padding-top: 14px; }
   .r21-body h2 { margin-bottom: 14px; }
   .r21-body .lede { margin-bottom: 18px; }
-  .r21-promise { font-family: var(--serif); font-size: clamp(22px, 2.4vw, 28px); line-height: 1.2; color: var(--cream); margin: 0 0 26px; }
+  .r21-promise { margin: 0 0 26px; }
+  .r21-promise p { font-family: var(--serif); font-size: clamp(19px, 2vw, 24px); line-height: 1.3; color: var(--cream); margin: 0 0 12px; }
+  .r21-promise b { color: var(--ember-2); }
+  .r21-inc b { color: var(--cream); }
+  .r21-support { font-family: var(--serif); font-style: italic; color: var(--soft); font-size: 17px; line-height: 1.35; margin: 14px 0 0; text-align: center; }
   .r21-who { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0 0 26px; }
   .r21-who > div { border: 1px solid var(--line); border-radius: var(--r-card); padding: 18px 20px; background: rgba(23, 22, 27, 0.6); }
   .r21-who h3 { font-size: 17px; margin-bottom: 10px; }
@@ -1017,7 +1021,7 @@
     </div>
   </section>
 
-  <!-- Reto 21 días. COPY: los bloques marcados con data-copy="borrador" se armaron solo con material aprobado (correos y descripción). Sustituir por el texto exacto de la hoja de ventas antes de publicar. -->
+  <!-- Reto 21 días. Copy: hoja de ventas aprobada por Miguel, palabra por palabra. -->
   <section class="block reto21" id="reto-21-dias" aria-labelledby="r21-h">
     <div class="wrap">
       <div class="r21-ok" id="r21Ok" hidden aria-live="polite">
@@ -1041,48 +1045,59 @@
         <div class="r21-body reveal">
           <p class="eyebrow">Nuevo · Para empezar solo</p>
           <h2 id="r21-h">Reto 21 días — No esperes a enero</h2>
-          <p class="lede" data-copy="borrador">21 días de estándar en diciembre: guía PDF de 10 páginas + tracker imprimible + seguimiento días 1, 7, 14 y 21.</p>
-          <p class="r21-promise" data-copy="borrador">Meta: 17 de 21 días marcados. No perfecto: presente.</p>
-          <div class="r21-who" data-copy="borrador">
+          <p class="lede">Diciembre también cuenta. Tres sesiones de 30 minutos por semana, un hábito diario y la mente bajo control, con un entrenador licenciado en Puerto Rico.</p>
+          <div class="r21-promise">
+            <p>La mayoría espera a enero y llega a enero igual, solo que con más culpa. Este reto te da 21 días de estándar para llegar a enero con ritmo, fuerza y un sistema que ya funciona, en vez de empezar de cero con una resolución.</p>
+            <p>Sin castigar el cuerpo. Sin perfección. Sin renunciar a la comida de diciembre. Trabajo real, ajustado a tu vida real.</p>
+            <p><b>Si cumples el 80% de los 21 días, ganas el reto.</b> No te prometemos kilos ni centímetros: te prometemos un plan claro, seguro y ejecutable, y la evidencia de que cumples.</p>
+          </div>
+          <div class="r21-who">
             <div>
               <h3>Para quién es</h3>
               <ul>
-                <li>Quieres empezar en diciembre, no en enero.</li>
-                <li>Eres principiante o intermedio.</li>
-                <li>Tienes 30 minutos al día (10 en un día que explota).</li>
+                <li>Personas ocupadas que dicen «en enero empiezo» y saben que enero no arregla nada solo.</li>
+                <li>Quien entrena a ratos y quiere ritmo sin vivir en el gimnasio: 30 minutos, 3 veces por semana.</li>
+                <li>Quien quiere disfrutar diciembre (lechón, pasteles, tembleque) sin perder el control ni la culpa.</li>
+                <li>Principiantes que necesitan estructura segura e intermedios que necesitan constancia.</li>
+                <li>Casa o gimnasio: cada sesión trae ambas versiones.</li>
               </ul>
             </div>
             <div class="no">
               <h3>Para quién NO es</h3>
               <ul>
-                <li>Buscas que alguien revise tu semana 1:1. Para eso están los <a class="textlink" href="#planes">planes de coaching</a>.</li>
-                <li>Buscas un cambio de cuerpo prometido en 21 días.</li>
+                <li>Quien busca una dieta extrema, bajar 10 libras en 3 semanas o un atajo. Aquí no hay humo.</li>
+                <li>Quien necesita rehabilitación o tiene una condición médica sin atender: primero tu médico.</li>
+                <li>Quien quiere que alguien entrene por él. El estándar lo ejecutas tú; el plan te lo da Miguel.</li>
               </ul>
             </div>
           </div>
           <h3 style="margin-bottom:10px">Qué incluye</h3>
-          <ol class="r21-inc" data-copy="borrador">
-            <li>Guía PDF de 10 páginas.</li>
-            <li>Tracker imprimible de 21 días.</li>
-            <li>Sesiones A, B y C, nivel principiante o intermedio.</li>
-            <li>Versión mínima de 10 minutos para los días difíciles.</li>
-            <li>Versión de casa.</li>
-            <li>Un hábito: proteína primero en cada comida.</li>
-            <li>Correos de seguimiento los días 1, 7, 14 y 21.</li>
+          <ol class="r21-inc">
+            <li><b>Guía principal en PDF (10 páginas)</b> — promesa, reglas del estándar, niveles principiante/intermedio, técnica segura y el plan completo.</li>
+            <li><b>Plan día por día de 21 días</b> — entrenamiento, un hábito diario y una línea de mente por día.</li>
+            <li><b>3 sesiones de fuerza de ~30 minutos</b> — (A, B y C) con versión casa y versión gimnasio de cada ejercicio.</li>
+            <li><b>Guía de comida de diciembre sin culpa</b> — proteína primero, 80/20 y protocolo simple para días de fiesta.</li>
+            <li><b>Tracker imprimible de 21 días</b> — marcas, racha visible y cierre semanal honesto.</li>
+            <li><b>Protocolo «si fallas un día»</b> — cómo retomar sin castigo ni abandono.</li>
+            <li><b>Mensajes de seguimiento</b> — en los días 1, 7, 14 y 21 para sostener el estándar.</li>
           </ol>
           <div class="r21-buy">
-            <div class="r21-price"><b>$19 USD</b><s>$27 USD</s><span>Precio de lanzamiento</span></div>
-            <p class="note">Pago único con tarjeta en la página segura de Stripe. IVU incluido. Descarga inmediata y copia a tu correo.</p>
+            <div class="r21-price"><b>$19 USD</b><span>Lanzamiento</span><s>$27 USD</s><span>Precio regular</span></div>
+            <p class="note">Pago único con tarjeta en Stripe (IVU incluido). Descarga inmediata. Tuyo para siempre, repítelo cuando quieras.</p>
             <button type="button" class="btn btn-primary" id="r21Buy">Empieza hoy — $19</button>
+            <p class="r21-support">Enero va a llegar igual. La pregunta es si llegas esperando o llegas con 21 días de estándar encima.</p>
             <p class="err" id="r21Err" hidden></p>
           </div>
-          <p class="r21-guarantee" data-copy="borrador"><b>Garantía del estándar · 14 días.</b> Escríbele a Miguel por <a class="textlink" href="https://wa.me/17874544038">WhatsApp</a> o a niubision@gmail.com.</p>
-          <div class="faq" data-copy="borrador">
-            <details><summary>¿Qué recibo y cuándo?</summary><p>Al pagar, ves los botones de descarga de la guía y del tracker, y te llega un correo con los mismos enlaces. Después, correos los días 1, 7, 14 y 21.</p></details>
-            <details><summary>¿Cuánto tiempo al día?</summary><p>30 minutos bastan. Si el día explota, versión mínima de 10 minutos. Nunca cero.</p></details>
-            <details><summary>¿Sirve si soy principiante?</summary><p>Sí. Eliges tu nivel: principiante o intermedio.</p></details>
-            <details><summary>¿Hay IVU?</summary><p>Ya está incluido. Pagas $19 USD.</p></details>
-            <details><summary>¿Es coaching con Miguel?</summary><p>No. Es un reto para hacer por tu cuenta. Si quieres que Miguel revise tu semana, mira los <a class="textlink" href="#planes">planes</a>.</p></details>
+          <p class="r21-guarantee"><b>Garantía del estándar (14 días):</b> si en los primeros 14 días sientes que el reto no es para ti, escribe y te devolvemos tu dinero, sin preguntas ni formularios eternos. El riesgo lo ponemos nosotros; el trabajo lo pones tú.</p>
+          <div class="faq">
+            <details><summary>¿Necesito gimnasio o equipo?</summary><p>No. Cada ejercicio tiene versión en casa sin equipo (mochila, botellas, tu peso corporal) y versión en gimnasio si lo tienes.</p></details>
+            <details><summary>¿Cuánto tiempo toma al día?</summary><p>Días de sesión: ~30 minutos. Días alternos: caminata de 20–30 minutos o movilidad de 10. El hábito y la línea de mente: 2 minutos.</p></details>
+            <details><summary>¿Sirve si soy principiante total?</summary><p>Sí. La guía trae dosis de principiante (2 series, esfuerzo moderado) y técnica en una línea por ejercicio. Si llevas mucho tiempo sin moverte o tienes una condición de salud, consulta a tu médico antes de empezar.</p></details>
+            <details><summary>¿Tengo que dejar la comida de diciembre?</summary><p>No. La guía enseña orden, no renuncia: proteína primero, 80/20 y un protocolo para días de fiesta. Disfrutas sin perder el ritmo.</p></details>
+            <details><summary>¿Y si fallo un día?</summary><p>La regla del reto: mañana ejecutas el día que toca, sin doble sesión ni castigo. La meta es 17 de 21 días. No perfecto: presente.</p></details>
+            <details><summary>¿Cuándo empiezo?</summary><p>El Día 1 es el día que tú decidas. No el lunes. No enero. Hoy cuenta.</p></details>
+            <details><summary>¿Cómo recibo el reto?</summary><p>Descarga inmediata en PDF al completar la compra, más el tracker imprimible. Lo lees en el teléfono o lo imprimes.</p></details>
+            <details><summary>¿Esto sustituye coaching personalizado?</summary><p>No. Es un plan general de fitness y bienestar. Si luego quieres dirección personal ajustada a tu cuerpo y tu horario, en niubision.com está la ruta.</p></details>
           </div>
         </div>
       </div>

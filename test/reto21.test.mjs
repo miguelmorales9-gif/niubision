@@ -154,7 +154,9 @@ test("Reto21: web y app (sección, precio, portada opcional, tarjeta solo para v
   assert.match(w, /<section class="block reto21" id="reto-21-dias"/);
   assert.match(w, /Reto 21 días — No esperes a enero/);
   assert.match(w, /Empieza hoy — \$19/);
-  assert.match(w, /<b>\$19 USD<\/b><s>\$27 USD<\/s>/);
+  assert.match(w, /<b>\$19 USD<\/b><span>Lanzamiento<\/span><s>\$27 USD<\/s><span>Precio regular<\/span>/);
+  for (const t of ["Diciembre también cuenta.", "Si cumples el 80% de los 21 días, ganas el reto.", "lechón, pasteles, tembleque", "El riesgo lo ponemos nosotros; el trabajo lo pones tú.", "¿Esto sustituye coaching personalizado?", "Enero va a llegar igual. La pregunta es si llegas esperando o llegas con 21 días de estándar encima."]) assert.ok(w.includes(t), t);
+  assert.equal((w.match(/<div class="faq">\n?\s*<details>/g) || []).length >= 1, true);
   assert.match(w, /var API = "__API_URL__";/); assert.match(w, /API \+ "\/reto21\/checkout"/);
   assert.ok(w.indexOf('id="planes"') < w.indexOf('id="reto-21-dias"') && w.indexOf('id="reto-21-dias"') < w.indexOf('id="quien"'));
   assert.match(R("scripts/build-split.sh"), /reto-21-dias-portada\.jpg/);
