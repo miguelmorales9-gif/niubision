@@ -5,7 +5,7 @@
 Entrenamiento personal y coaching en línea en Puerto Rico.
 Fundador: Miguel Morales, entrenador personal certificado por el DRD, licencia 9798-3322359.
 
-Niubi + visión. See the work. Enjoy the day.
+Niubi + visión. Visión brutal. Trabajo real. El trabajo se ve. No se finge.
 
 NiuBision no es una tienda de ropa y no es NiuVision Media.
 

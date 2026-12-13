@@ -149,15 +149,6 @@ body.modal-open { overflow: hidden; }
 .splash-tag { color:var(--mute); }
 .hold-bar { width:160px; height:4px; background:var(--bg-3); border-radius:99px; overflow:hidden; }
 .hold-bar span { display:block; height:100%; width:0; background:var(--gold); }
-.intro-play {
-  position: fixed; inset: 0; z-index: 9999; background: #08070c;
-  display: flex; align-items: center; justify-content: center;
-}
-.intro-play video {
-  width: 100%; height: 100%; object-fit: cover; background: #08070c;
-  display: block;
-}
-.intro-play.out { opacity: 0; transition: opacity .28s ease; pointer-events: none; }
 .logo-btn { border:0; background:none; margin:0 auto 12px; display:block; }
 .logo-btn img { width:min(78vw, 260px); height:auto; border-radius:0; margin:0 auto; object-fit:contain; background:transparent !important; animation: logoIdle 5.5s ease-in-out infinite; }
 .logo-btn.spin img { animation: pop .6s ease; }

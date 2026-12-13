@@ -587,7 +587,7 @@ async function mailReceipt(row) {
   if (extra && extra !== COACH_MAIL) addrs.push(extra);
   const text = [
     "Recibo NiuBision",
-    "See the work. Enjoy the day.",
+    "El trabajo se ve. No se finge.",
     "",
     "Fecha: " + (row.date || ""),
     "Cliente: " + (row.name || "Cliente"),

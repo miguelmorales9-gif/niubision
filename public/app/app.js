@@ -11764,7 +11764,7 @@ function codeWaText(c, routineName) {
   let msg = "NiuBision\nHola " + ((c && c.name) || "cliente") + ".\n";
   if (rt) msg += "Su rutina: " + rt + ".\n";
   if (code) msg += "Su código de acceso es: " + code + "\n";
-  msg += "\nAbra " + nbAppHost() + " → Entrar → pegue el código.\nSee the work. Enjoy the day.";
+  msg += "\nAbra " + nbAppHost() + " → Entrar → pegue el código.\nEl trabajo se ve. No se finge.";
   return msg;
 }
 function assignWaText(c, r) {
@@ -11774,7 +11774,7 @@ function assignWaText(c, r) {
   msg += "Le asigné: " + name + ".\n";
   msg += "Abra " + nbAppHost() + " → Entrar";
   if (code) msg += " → código " + code;
-  msg += ".\nSee the work. Enjoy the day.";
+  msg += ".\nEl trabajo se ve. No se finge.";
   return msg;
 }
 function pushInboxNote(row) {
@@ -13054,7 +13054,7 @@ function printWeekPdf(c) {
   const missed = wr.days.filter((d) => d <= todayKey() && !doneDates.has(d));
   const rows = sessions.map((s) => "<tr><td>" + escapeHtml(s.date) + "</td><td>" + escapeHtml(s.day || "Sesión") + "</td><td>" + escapeHtml(String(s.doneSets != null ? s.doneSets + "/" + (s.total || "?") : "—")) + "</td></tr>").join("");
   const missLine = missed.length ? missed.map(escapeHtml).join(", ") : "Ninguno registrado";
-  const html = "<!DOCTYPE html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>NiuBision · semana</title><style>body{font-family:Georgia,serif;padding:28px;color:#121018;max-width:480px} h1{font-size:22px;margin:0 0 4px} .muted{color:#666;font-size:13px} table{width:100%;margin-top:16px;border-collapse:collapse} td,th{padding:6px 0;border-bottom:1px solid #eee;font-size:14px;text-align:left} td:last-child,th:last-child{text-align:right}</style></head><body><h1>NiuBision · semana</h1><p class='muted'>See the work. Enjoy the day.</p><p><strong>" + escapeHtml(c.name) + "</strong></p><p class='muted'>" + escapeHtml(wr.start) + " → " + escapeHtml(wr.end) + "<br>Plan: " + escapeHtml(c.plan || "—") + "<br>Rutina: " + escapeHtml(rt ? rt.name : (c.routine || "—")) + "</p><p><strong>Sesiones esta semana:</strong> " + sessions.length + "</p><table><tr><th>Fecha</th><th>Día</th><th>Series</th></tr>" + (rows || "<tr><td colspan='3'>Sin sesiones registradas</td></tr>") + "</table><p class='muted' style='margin-top:16px'><strong>Días sin sesión (hasta hoy):</strong> " + missLine + "</p><p class='muted'>Resumen local del estudio. No es diagnóstico médico.</p></body></html>";
+  const html = "<!DOCTYPE html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>NiuBision · semana</title><style>body{font-family:Georgia,serif;padding:28px;color:#121018;max-width:480px} h1{font-size:22px;margin:0 0 4px} .muted{color:#666;font-size:13px} table{width:100%;margin-top:16px;border-collapse:collapse} td,th{padding:6px 0;border-bottom:1px solid #eee;font-size:14px;text-align:left} td:last-child,th:last-child{text-align:right}</style></head><body><h1>NiuBision · semana</h1><p class='muted'>El trabajo se ve. No se finge.</p><p><strong>" + escapeHtml(c.name) + "</strong></p><p class='muted'>" + escapeHtml(wr.start) + " → " + escapeHtml(wr.end) + "<br>Plan: " + escapeHtml(c.plan || "—") + "<br>Rutina: " + escapeHtml(rt ? rt.name : (c.routine || "—")) + "</p><p><strong>Sesiones esta semana:</strong> " + sessions.length + "</p><table><tr><th>Fecha</th><th>Día</th><th>Series</th></tr>" + (rows || "<tr><td colspan='3'>Sin sesiones registradas</td></tr>") + "</table><p class='muted' style='margin-top:16px'><strong>Días sin sesión (hasta hoy):</strong> " + missLine + "</p><p class='muted'>Resumen local del estudio. No es diagnóstico médico.</p></body></html>";
   const blob = new Blob([html], { type: "text/html" });
   const url = URL.createObjectURL(blob);
   const w = window.open(url, "_blank");
@@ -13291,7 +13291,7 @@ function emailReceipt(row) {
   }
 }
 function printReceipt(row) {
-  const html = "<!DOCTYPE html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>Recibo NiuBision</title><style>body{font-family:Georgia,serif;padding:28px;color:#121018;max-width:420px} h1{font-size:22px;margin:0 0 4px} .muted{color:#666;font-size:13px} .code{font-size:32px;letter-spacing:.12em;text-align:center;margin:16px 0} table{width:100%;margin-top:16px;border-collapse:collapse} td{padding:6px 0;border-bottom:1px solid #eee;font-size:14px} td:last-child{text-align:right}</style></head><body><h1>NiuBision</h1><p class='muted'>See the work. Enjoy the day.</p><p><strong>Recibo</strong></p><table><tr><td>Fecha</td><td>" + escapeHtml(row.date) + "</td></tr><tr><td>Cliente</td><td>" + escapeHtml(row.name || "Cliente") + "</td></tr><tr><td>Concepto</td><td>" + escapeHtml(row.plan) + "</td></tr>" + (ivuSplit(row.amount) ? "<tr><td>Base</td><td>" + ivuSplit(row.amount).base + " USD</td></tr><tr><td>IVU (11.5 %)</td><td>" + ivuSplit(row.amount).ivu + " USD</td></tr>" : "") + "<tr><td>Total, IVU incluido</td><td>" + escapeHtml(String(row.amount || "—")) + " USD</td></tr><tr><td>Método</td><td>" + escapeHtml(row.method) + "</td></tr><tr><td>Estado</td><td>" + escapeHtml(row.status || "iniciado") + "</td></tr>" + (row.accessCode ? "<tr><td>Código</td><td>" + escapeHtml(row.accessCode) + "</td></tr>" : "") + "</table>" + (row.accessCode ? "<p class='code'>" + escapeHtml(row.accessCode) + "</p><p class='muted'>Código de acceso de 6 dígitos. Válido cuando el pago está hecho.</p>" : "") + "<p class='muted' style='margin-top:18px'>Precio final, IVU (11.5 %) incluido. NiuBision no guarda tarjetas. El dinero sale por PayPal, ATH Móvil o tarjeta (Stripe). Este recibo confirma el registro en el estudio.</p></body></html>";
+  const html = "<!DOCTYPE html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>Recibo NiuBision</title><style>body{font-family:Georgia,serif;padding:28px;color:#121018;max-width:420px} h1{font-size:22px;margin:0 0 4px} .muted{color:#666;font-size:13px} .code{font-size:32px;letter-spacing:.12em;text-align:center;margin:16px 0} table{width:100%;margin-top:16px;border-collapse:collapse} td{padding:6px 0;border-bottom:1px solid #eee;font-size:14px} td:last-child{text-align:right}</style></head><body><h1>NiuBision</h1><p class='muted'>El trabajo se ve. No se finge.</p><p><strong>Recibo</strong></p><table><tr><td>Fecha</td><td>" + escapeHtml(row.date) + "</td></tr><tr><td>Cliente</td><td>" + escapeHtml(row.name || "Cliente") + "</td></tr><tr><td>Concepto</td><td>" + escapeHtml(row.plan) + "</td></tr>" + (ivuSplit(row.amount) ? "<tr><td>Base</td><td>" + ivuSplit(row.amount).base + " USD</td></tr><tr><td>IVU (11.5 %)</td><td>" + ivuSplit(row.amount).ivu + " USD</td></tr>" : "") + "<tr><td>Total, IVU incluido</td><td>" + escapeHtml(String(row.amount || "—")) + " USD</td></tr><tr><td>Método</td><td>" + escapeHtml(row.method) + "</td></tr><tr><td>Estado</td><td>" + escapeHtml(row.status || "iniciado") + "</td></tr>" + (row.accessCode ? "<tr><td>Código</td><td>" + escapeHtml(row.accessCode) + "</td></tr>" : "") + "</table>" + (row.accessCode ? "<p class='code'>" + escapeHtml(row.accessCode) + "</p><p class='muted'>Código de acceso de 6 dígitos. Válido cuando el pago está hecho.</p>" : "") + "<p class='muted' style='margin-top:18px'>Precio final, IVU (11.5 %) incluido. NiuBision no guarda tarjetas. El dinero sale por PayPal, ATH Móvil o tarjeta (Stripe). Este recibo confirma el registro en el estudio.</p></body></html>";
   const blob = new Blob([html], { type: "text/html" });
   const url = URL.createObjectURL(blob);
   const w = window.open(url, "_blank");
@@ -14743,7 +14743,6 @@ function notifyPay(planLabel, method) {
   pingCoach("Pago NiuBision", who + " · " + (info.amount || "") + " USD · " + method);
 }
 function releaseClickTraps() {
-  document.querySelectorAll(".intro-play").forEach((el) => { try { el.remove(); } catch (e) {} });
   document.querySelectorAll('a[href^="athmovil:"]').forEach((a) => { try { a.remove(); } catch (e) {} });
 }
 function openAthMovil(url) {
@@ -15229,7 +15228,7 @@ function renderGate() {
     <section class="screen hero cover cover-hybrid">
       <button class="logo-btn" id="logoPulse" aria-label="NiuBision" oncontextmenu="return false"><img src="${MARK}" alt="NiuBision" class="splash-logo" draggable="false" oncontextmenu="return false"></button>
       <h1 class="cover-brand-name">NiuBision</h1>
-      <p class="cover-pair">El trabajo se ve. No se finge.<br>See the work. Enjoy the day.</p>
+      <p class="cover-pair">Visión brutal. Trabajo real.<br>El trabajo se ve. No se finge.</p>
       <hr class="cover-rule" aria-hidden="true">
       <h2 class="cover-headline">Su sesión de hoy</h2>
       <p class="lede">Entrenamiento personal con Miguel Morales · licencia DRD 9798-3322359</p>
@@ -15296,58 +15295,6 @@ function renderGate() {
   const lock = $("#studioLock"); if (lock) lock.onclick = openCoachGate;
   bindMotion();
 }
-function warmupIntro() {
-  if (warmupIntro.el) return warmupIntro.el;
-  const v = document.createElement("video");
-  v.muted = true;
-  v.playsInline = true;
-  v.setAttribute("playsinline", "");
-  v.setAttribute("webkit-playsinline", "");
-  v.preload = "auto";
-  v.poster = "/intro-poster.jpg";
-  v.src = "/intro.mp4?v=3";
-  try { v.load(); } catch (e) {}
-  warmupIntro.el = v;
-  return v;
-}
-function playIntro() {
-  return new Promise((resolve) => {
-    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      resolve();
-      return;
-    }
-    const v = warmupIntro();
-    try { v.pause(); v.currentTime = 0; } catch (e) {}
-    const host = document.createElement("div");
-    host.className = "intro-play";
-    host.setAttribute("aria-label", "NiuBision");
-    host.appendChild(v);
-    (document.body || document.documentElement).appendChild(host);
-    let done = false;
-    let canSkip = false;
-    const finish = () => {
-      if (done) return;
-      done = true;
-      host.classList.add("out");
-      host.style.pointerEvents = "none";
-      setTimeout(() => {
-        try { if (v.parentNode === host) host.removeChild(v); } catch (e2) {}
-        try { host.remove(); } catch (e3) {}
-        resolve();
-      }, 280);
-    };
-    setTimeout(() => { canSkip = true; }, 500);
-    host.addEventListener("pointerdown", (e) => { if (!canSkip) return; e.preventDefault(); finish(); });
-    v.addEventListener("ended", finish, { once: true });
-    v.addEventListener("error", () => setTimeout(finish, 300), { once: true });
-    const tryPlay = () => { v.play().catch(() => {}); };
-    if (v.readyState >= 2) tryPlay();
-    else v.addEventListener("canplay", tryPlay, { once: true });
-    tryPlay();
-    setTimeout(finish, 7000);
-  });
-}
-
 function playRing() {
   const splash = $("#splash");
   const ringEl = splash && splash.querySelector(".ring-hold");
@@ -16077,7 +16024,7 @@ function header() {
   })() : "";
   const install = showInstall ? `<div class="install-bar" id="installBar"><span>${hint}</span><span style="display:flex;gap:8px">${state._installEvt ? `<button class="btn small primary" id="installBtn" type="button">Instalar</button>` : ""}<button class="btn small ghost" id="hideInstall" type="button">Ahora no</button></span></div>` : "";
   return `${offline}${install}<header class="app-header">
-    <div class="brand brand-hybrid"><img src="${MARK}" alt="" draggable="false" oncontextmenu="return false"><div><strong>NiuBision</strong><span class="brand-tag-quiet">El trabajo se ve. No se finge.<br>See the work. Enjoy the day.</span></div></div>
+    <div class="brand brand-hybrid"><img src="${MARK}" alt="" draggable="false" oncontextmenu="return false"><div><strong>NiuBision</strong><span class="brand-tag-quiet">Visión brutal. Trabajo real.<br>El trabajo se ve. No se finge.</span></div></div>
     <button class="chip" id="switchRole">${state.role === "coach" ? "Salir del estudio" : state.role === "guest" ? "Portada" : "Salir"}</button>
     ${state.role === "guest" ? `<button class="chip" id="guestCode">Tengo código</button>` : ""}
   </header>`;
@@ -17551,8 +17498,8 @@ function founderHtml() {
         <b>Miguel Morales</b>
         <span>Entrenador y fundador</span>
       </div>
-      <p>Miguel Morales es entrenador personal certificado por el Departamento de Recreación y Deportes de Puerto Rico, licencia 9798-3322359, con más de diez años de experiencia. Veterano del Ejército de los Estados Unidos, obtuvo formación en liderazgo y supervisión.</p>
-      <p>Su método combina ciencia del ejercicio, disciplina militar y una base universitaria en psicología industrial. Diseña programas claros, medibles y sostenibles, orientados a resultados y a la constancia del cliente.</p>
+      <p>Miguel Morales es entrenador personal certificado por el Departamento de Recreación y Deportes de Puerto Rico (DRD), licencia 9798-3322359, veterano del Ejército de los Estados Unidos y con más de diez años de experiencia.</p>
+      <p>Su método combina ciencia del ejercicio y una base universitaria en psicología industrial: la constancia no depende solo de motivación, depende de un plan que encaje con su vida y de alguien que revise el trabajo. Programas claros, medibles y sostenibles.</p>
     </article>`;
 }
 function coachView() {
@@ -17570,13 +17517,12 @@ function aboutView() {
       <img src="${MARK}" alt="Logo NiuBision">
       <div>
         <h2 class="about-creed" style="margin:0">NiuBision</h2>
-        <p class="muted" style="margin-top:4px">El trabajo se ve. No se finge.<br>See the work. Enjoy the day.</p>
+        <p class="muted" style="margin-top:4px">Visión brutal. Trabajo real.<br>El trabajo se ve. No se finge.</p>
       </div>
     </div>
 
-    <p style="margin-bottom:14px">NiuBision no le promete un cuerpo que usted no va a trabajar. Le promete que ese trabajo no se esconde.</p>
-    <p style="margin-bottom:14px">Abra la app. Mire lo que hizo. Después, viva.</p>
-    <p style="margin-bottom:14px">El nombre no es un adorno. Niubi es el fuego que queda cuando ya entrenaste: el trabajo está hecho, se ve, y no hay nada que fingir. Bision es atreverse a mirarlo.</p>
+    <p style="margin-bottom:14px">NiuBision nace de <em>Niubi</em>, jerga china para algo impresionante, brutal, fuera de liga, unida a <em>Visión</em>. Es un estándar, no un nombre bonito.</p>
+    <p style="margin-bottom:14px">NiuBision no le promete un cuerpo que usted no va a trabajar. Le promete estructura, seguimiento y corrección para que el trabajo se vea. Sin atajos. Sin PDFs genéricos. Sin fingir.</p>
     <p style="margin-bottom:16px">Lo dirige Miguel Morales, entrenador personal en Puerto Rico, certificado por el DRD, licencia 9798-3322359. Precio final, IVU incluido. Lo que no incluye, se dice.</p>
 
     <div class="actions">
@@ -17590,7 +17536,7 @@ function aboutView() {
 function socialView() {
   return `<section class="screen">
     <p class="tagline">Red social</p>
-    <h2 style="font-family:var(--display);font-size:26px;margin-bottom:8px">Síguenos en Facebook</h2>
+    <h2 style="font-family:var(--display);font-size:26px;margin-bottom:8px">Síganos en Facebook</h2>
     <div class="card">
       <p>Trabajo, disciplina y el día a día de NiuBision. Entre al perfil oficial y síganos.</p>
       <p class="muted" style="margin-top:8px">facebook.com/NiuBision</p>
@@ -17615,7 +17561,7 @@ function privacyView() {
     <h3>Salud</h3>
     <p>El cuestionario y el relevo son para seguridad del entrenamiento. No son historia clínica ni se comparten con terceros.</p>
     <h3>Cómo borrar</h3>
-    <p>En la app, Salir. En el teléfono: ajustes del navegador → borrar datos de niubision.com. Para borrar su ficha del estudio, escriba a niubision@gmail.com o al WhatsApp 7874544038.</p>
+    <p>En la app, Salir. En el teléfono: ajustes del navegador → borrar datos de niubision.app. Para borrar su ficha del estudio, escriba a niubision@gmail.com o al WhatsApp 7874544038.</p>
     <p class="muted">Responsable: Miguel Morales · NiuBision · niubision@gmail.com</p>
     <p class="disclaimer">${APP_DISCLAIMER}</p>
     <p style="margin-top:8px"><button type="button" class="legal-link" id="seeTerms">Términos y cancelación</button></p>
