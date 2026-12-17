@@ -88,3 +88,29 @@ test("seo-nov5: meta longitud, lang es-PR, Person/Business enriquecidos, legales
   assert.doesNotMatch(app, /facebook\.com\/NiuBision"/);
   assert.match(app, /workouts\.niubision\.app/);
 });
+
+test("product snippets: todo Product tiene offers, review o aggregateRating (Search Console)", () => {
+  const products = [];
+  const walk = (o) => {
+    if (Array.isArray(o)) return o.forEach(walk);
+    if (!o || typeof o !== "object") return;
+    const t = [].concat(o["@type"] || []);
+    if (t.some((x) => /Product$/.test(String(x)))) products.push(o);
+    Object.values(o).forEach(walk);
+  };
+  for (const s of [web, app]) {
+    for (const m of s.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) walk(JSON.parse(m[1]));
+  }
+  assert.ok(products.length >= 1, "se esperaba el Product del Reto 21 días");
+  for (const p of products) {
+    assert.ok(p.offers || p.review || p.aggregateRating, `Product sin offers: ${p.name}`);
+    if (p.offers) {
+      for (const o of [].concat(p.offers)) {
+        assert.match(String(o.price), /^\d+(\.\d{1,2})?$/);
+        assert.equal(o.priceCurrency, "USD");
+      }
+    }
+  }
+  const reto = products.find((p) => /Reto 21 días/.test(p.name));
+  assert.equal(reto.offers.price, "19.00");
+});
