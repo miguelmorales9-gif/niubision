@@ -307,36 +307,35 @@ test("Libro51: precio y política coherentes entre /libro, /terminos y el correo
   assert.match(LIBRO51.description, /32\.34 USD total/);
 });
 
-test("Libro51 v3: portada opción A, 278 págs. carta / 281 págs. móvil, 18.9 MB, eslogan unificado, descripción y correo actualizados", () => {
+test("Libro51 v6: portada opción A, 276 págs. carta / 281 págs. móvil, 19.2 MB, eslogan exacto, descripción y correo actualizados", () => {
   const libro = R("web/libro/index.html");
   assert.match(libro, /<img src="\/assets\/libro51\/portada-opcion-a\.png"/);
   assert.ok(!libro.includes("carta-001-portada.png"), "la portada anterior ya no se usa");
   assert.ok(existsSync("web/assets/libro51/portada-opcion-a.png"));
   assert.match(libro, /"image": \["__WEB_URL__\/assets\/libro51\/portada-opcion-a\.png"\]/);
   assert.match(libro, /PDF teléfono \(281 págs\.\)/);
-  assert.match(libro, /PDF carta rellenable \(278 págs\.\)/);
-  assert.match(libro, /278 págs\. carta rellenable · 281 págs\. móvil/);
+  assert.match(libro, /PDF carta rellenable \(276 págs\.\)/);
+  assert.match(libro, /276 págs\. carta rellenable · 281 págs\. móvil/);
   assert.match(libro, /Bono Excel \(5 pestañas\)/);
-  assert.match(libro, /\.ZIP · 18\.9 MB/);
-  assert.ok(!/267 p|276 p|282 p/.test(libro), "sin conteos de páginas anteriores");
-  assert.match(LIBRO51.description, /PDF carta rellenable \(278 págs\.\) \+ PDF móvil \(281 págs\.\)/);
+  assert.match(libro, /\.ZIP · 19\.2 MB/);
+  assert.ok(!/267 p|278 p|282 p/.test(libro), "sin conteos de páginas anteriores");
+  assert.match(LIBRO51.description, /PDF carta rellenable \(276 págs\.\) \+ PDF móvil \(281 págs\.\)/);
   assert.match(LIBRO51_EMAIL_HTML, /Descargar PDF para teléfono \(281 páginas\)/);
-  assert.match(LIBRO51_EMAIL_HTML, /Descargar PDF carta rellenable \(278 páginas\)/);
-  assert.match(LIBRO51_EMAIL_HTML, /\.ZIP · 18\.9 MB/);
+  assert.match(LIBRO51_EMAIL_HTML, /Descargar PDF carta rellenable \(276 páginas\)/);
+  assert.match(LIBRO51_EMAIL_HTML, /\.ZIP · 19\.2 MB/);
   const mail = renderLibro51Email({}, { token: "a".repeat(64) });
   assert.match(mail.text, /PDF para teléfono \(281 páginas\)/);
-  assert.match(mail.text, /PDF carta rellenable \(278 páginas\)/);
-  assert.match(mail.text, /\.ZIP · 18\.9 MB/);
+  assert.match(mail.text, /PDF carta rellenable \(276 páginas\)/);
+  assert.match(mail.text, /\.ZIP · 19\.2 MB/);
   for (const [n, t] of [["libro", libro], ["correo html", mail.html], ["correo texto", mail.text]]) {
-    assert.ok(!t.includes("20.9 MB"), n + " todavía dice 20.9 MB");
+    assert.ok(!t.includes("20.9 MB") && !t.includes("18.9 MB"), n + " todavía dice un tamaño anterior del ZIP");
     assert.ok(!/see the work/i.test(t), n + " todavía dice See the work");
     assert.ok(!/El trabajo se ve\. No se finge/.test(t), n + " usa el eslogan anterior");
+    assert.ok(t.includes("El trabajo se ve, no se finge"), n + " no tiene el eslogan exacto");
   }
-  assert.match(libro, /El trabajo se ve, no se finge\./);
-  assert.match(mail.html, /El trabajo se ve, no se finge\./);
   assert.match(libro, /\$32\.34/);
   assert.match(libro, /todas las ventas son finales/);
   const up = R("scripts/libro51-upload-assets.sh");
-  for (const h of ["d26496155b0383d4d87e3c05cb545cf60deba48cf468445cc3256d90d847ec85", "ad111a3bc295d103d8e2fbfe2e8b2c1f2f14a85097590f3eeca5618db0f3754a", "b91a18817a78e8f3e2271a79541de12e57aa8230369d8557ffaae3e99a93291d", "e64967635eb178256538b48750b670ad632834d9216925836030d4bf624959b4", "d3453be0554aa58cfa1c1af87a79290d430f0553249147e0ca2a33d231f574e2"]) assert.ok(up.includes(h), h);
-  for (const h of ["066365322f928a692adeb95322fe58ff40927f38e662737a210e4a54a6d9451f", "f4dd6b4ccc778e217f5092f196c777ab818e6899a31b29c4bc0085882d0a044f"]) assert.ok(!up.includes(h), "hash anterior " + h);
+  for (const h of ["c6c4d6763c4181895294ce0f4d89dc8a8ba58b1f38f0fd20966eb98b473d3663", "43ca9f6a7e72e93252558e71d3a47695ec0d632cbe4b760af2d0901c376c8592", "8fc70fcdbc386a0faa366591e8bf986147549de33e01607a47074f64dfe1636a", "e64967635eb178256538b48750b670ad632834d9216925836030d4bf624959b4", "d3453be0554aa58cfa1c1af87a79290d430f0553249147e0ca2a33d231f574e2"]) assert.ok(up.includes(h), h);
+  for (const h of ["d26496155b0383d4d87e3c05cb545cf60deba48cf468445cc3256d90d847ec85", "b91a18817a78e8f3e2271a79541de12e57aa8230369d8557ffaae3e99a93291d", "ad111a3bc295d103d8e2fbfe2e8b2c1f2f14a85097590f3eeca5618db0f3754a"]) assert.ok(!up.includes(h), "hash anterior " + h);
 });

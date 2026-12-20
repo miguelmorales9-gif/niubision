@@ -37,9 +37,9 @@ export WRANGLER_CACHE_DIR="${WRANGLER_CACHE_DIR:-/workspace/.wrangler-cache-eng}
 
 # clave KV | ruta relativa | bytes esperados | sha256 esperado
 ITEMS=(
-  "asset:libro51:completo.zip|bundle/NiuBision-51-Programas-Completo.zip|18934934|d26496155b0383d4d87e3c05cb545cf60deba48cf468445cc3256d90d847ec85"
-  "asset:libro51:carta.pdf|bundle/NiuBision-51-Programas.pdf|13963969|ad111a3bc295d103d8e2fbfe2e8b2c1f2f14a85097590f3eeca5618db0f3754a"
-  "asset:libro51:movil.pdf|bundle/NiuBision-51-Programas-movil.pdf|7580121|b91a18817a78e8f3e2271a79541de12e57aa8230369d8557ffaae3e99a93291d"
+  "asset:libro51:completo.zip|bundle/NiuBision-51-Programas-Completo.zip|19210379|c6c4d6763c4181895294ce0f4d89dc8a8ba58b1f38f0fd20966eb98b473d3663"
+  "asset:libro51:carta.pdf|bundle/NiuBision-51-Programas.pdf|14130901|43ca9f6a7e72e93252558e71d3a47695ec0d632cbe4b760af2d0901c376c8592"
+  "asset:libro51:movil.pdf|bundle/NiuBision-51-Programas-movil.pdf|7705309|8fc70fcdbc386a0faa366591e8bf986147549de33e01607a47074f64dfe1636a"
   "asset:libro51:app.html|bundle/NiuBision-51-Programas-app.html|3383749|e64967635eb178256538b48750b670ad632834d9216925836030d4bf624959b4"
   "asset:libro51:tracker.xlsx|bonus/NiuBision-Registro-Sobrecarga-Progresiva.xlsx|24799|d3453be0554aa58cfa1c1af87a79290d430f0553249147e0ca2a33d231f574e2"
 )
