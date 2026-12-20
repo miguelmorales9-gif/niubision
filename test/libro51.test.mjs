@@ -337,6 +337,6 @@ test("Libro51 v3: portada opción A, 278 págs. carta / 281 págs. móvil, 18.9 
   assert.match(libro, /\$32\.34/);
   assert.match(libro, /todas las ventas son finales/);
   const up = R("scripts/libro51-upload-assets.sh");
-  for (const h of ["09737e52af846b02d6f99e4f1c39bf839a50dcb7d73a768cc5bd245ae84043fd", "ad111a3bc295d103d8e2fbfe2e8b2c1f2f14a85097590f3eeca5618db0f3754a", "e387cf48e1553c8dc6d44115a63a9d6cece2ce44b2ccaca88ebe042187dfb0d9", "e64967635eb178256538b48750b670ad632834d9216925836030d4bf624959b4", "d3453be0554aa58cfa1c1af87a79290d430f0553249147e0ca2a33d231f574e2"]) assert.ok(up.includes(h), h);
+  for (const h of ["d26496155b0383d4d87e3c05cb545cf60deba48cf468445cc3256d90d847ec85", "ad111a3bc295d103d8e2fbfe2e8b2c1f2f14a85097590f3eeca5618db0f3754a", "b91a18817a78e8f3e2271a79541de12e57aa8230369d8557ffaae3e99a93291d", "e64967635eb178256538b48750b670ad632834d9216925836030d4bf624959b4", "d3453be0554aa58cfa1c1af87a79290d430f0553249147e0ca2a33d231f574e2"]) assert.ok(up.includes(h), h);
   for (const h of ["066365322f928a692adeb95322fe58ff40927f38e662737a210e4a54a6d9451f", "f4dd6b4ccc778e217f5092f196c777ab818e6899a31b29c4bc0085882d0a044f"]) assert.ok(!up.includes(h), "hash anterior " + h);
 });
