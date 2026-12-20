@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="__ROBOTS__">
+  <link rel="canonical" href="__WEB_URL__/libro/">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <title>NiuBision: 51 Programas | Libro digital de entrenamiento en español</title>
+  <meta name="description" content="51 programas completos de entrenamiento en español (2 a 6 días, casa o gimnasio), PDF carta rellenable, PDF para teléfono, app HTML sin conexión y registro de sobrecarga progresiva. Pago único: $29 USD + IVU ($32.34 total).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0E0D10;
+      --ink-2: #17161B;
+      --ink-3: #222128;
+      --cream: #F3EDE3;
+      --muted: #D4CDC2;
+      --soft: #E0D9CD;
+      --line: #2A2830;
+      --line-2: #3A3741;
+      --ember: #FF8A1F;
+      --ember-2: #FFB347;
+      --mint: #7DB8A8;
+      --on-ember: #0A0A0B;
+      --serif: "Fraunces", Georgia, serif;
+      --sans: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+      --r-card: 22px;
+      --r-pill: 999px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--ink);
+      color: var(--cream);
+      font-family: var(--sans);
+      font-size: 17px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--ember-2); }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+    .nav {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(14,13,16,.92); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-in {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px; gap: 16px;
+    }
+    .brand { font-family: var(--serif); font-weight: 700; font-size: 20px; color: var(--cream); text-decoration: none; letter-spacing: .01em; }
+    .nav-links { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 15px; font-weight: 600; }
+    .nav-links a:hover { color: var(--cream); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 14px 24px; border-radius: var(--r-pill); font-weight: 700; font-size: 16px;
+      text-decoration: none; border: 1px solid transparent; cursor: pointer;
+      transition: transform .15s ease, opacity .15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:disabled { opacity: .6; cursor: wait; transform: none; }
+    .btn-primary { background: var(--ember); color: var(--on-ember); }
+    .btn-line { background: var(--ink-2); border-color: var(--line-2); color: var(--cream); }
+    .btn-sm { padding: 9px 16px; font-size: 14px; }
+    .eyebrow {
+      font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--ember-2); font-weight: 700; margin: 0 0 10px;
+    }
+    h1, h2, h3 { font-family: var(--serif); line-height: 1.15; margin: 0 0 14px; color: var(--cream); }
+    h1 { font-size: clamp(34px, 5vw, 54px); }
+    h2 { font-size: clamp(26px, 3.6vw, 38px); }
+    h3 { font-size: 21px; }
+    .block { padding: 64px 0; border-bottom: 1px solid var(--line); }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: center; }
+    .lede { font-size: 19px; color: var(--soft); margin: 0 0 22px; }
+    .price-row { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin: 18px 0 20px; }
+    .price-big { font-family: var(--serif); font-size: 40px; font-weight: 700; color: var(--cream); }
+    .price-tag { background: var(--ink-3); border: 1px solid var(--line-2); color: var(--mint); padding: 4px 12px; border-radius: var(--r-pill); font-size: 13px; font-weight: 700; }
+    .cover-card {
+      background: var(--ink-2); border: 1px solid var(--line-2); border-radius: var(--r-card);
+      padding: 18px; text-align: center;
+    }
+    .cover-card img { width: 100%; max-width: 360px; height: auto; border-radius: 14px; display: block; margin: 0 auto; border: 1px solid var(--line); }
+    .cover-meta { margin-top: 12px; font-size: 13px; color: var(--muted); }
+    .ok-box {
+      background: #13221D; border: 1px solid var(--mint); border-radius: var(--r-card);
+      padding: 24px; margin-bottom: 32px;
+    }
+    .ok-box h3 { color: var(--mint); }
+    .ok-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .err { color: #FF9B85; font-weight: 600; margin-top: 10px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .card {
+      background: var(--ink-2); border: 1px solid var(--line); border-radius: var(--r-card);
+      padding: 24px;
+    }
+    .card p { margin: 0; color: var(--muted); }
+    .badge { display: inline-block; font-size: 12px; font-weight: 700; color: var(--ember-2); margin-bottom: 8px; }
+    .preview-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .preview-fig { margin: 0; background: var(--ink-2); border: 1px solid var(--line); border-radius: 16px; padding: 12px; }
+    .preview-fig img { width: 100%; height: auto; border-radius: 10px; display: block; }
+    .preview-fig figcaption { font-size: 13px; color: var(--muted); margin-top: 10px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 16px; background: var(--ink-2); border-radius: 16px; overflow: hidden; border: 1px solid var(--line); }
+    th, td { padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--line); font-size: 15px; }
+    th { background: var(--ink-3); color: var(--cream); font-weight: 700; }
+    td { color: var(--muted); }
+    td strong { color: var(--cream); }
+    .faq details {
+      background: var(--ink-2); border: 1px solid var(--line); border-radius: 14px;
+      padding: 16px 20px; margin-bottom: 12px;
+    }
+    .faq summary { cursor: pointer; font-weight: 700; color: var(--cream); }
+    .faq p { margin: 10px 0 0; color: var(--muted); }
+    .disclaimer { font-size: 14px; color: var(--muted); background: var(--ink-2); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+    footer { padding: 36px 0; font-size: 14px; color: var(--muted); text-align: center; }
+    @media (max-width: 820px) {
+      .hero-grid, .grid-2, .grid-3, .preview-grid { grid-template-columns: 1fr; }
+      .nav-links .hide-sm { display: none; }
+    }
+  </style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "@id": "__WEB_URL__/libro/#libro51", "name": "NiuBision: 51 Programas", "description": "51 programas completos de entrenamiento en español (2 a 6 días, casa o gimnasio), PDF carta rellenable, PDF para teléfono, app HTML sin conexión y registro de sobrecarga progresiva.", "image": ["__WEB_URL__/assets/libro51/carta-001-portada.png"], "brand": {"@type": "Brand", "name": "NiuBision"}, "offers": {"@type": "Offer", "url": "__WEB_URL__/libro/#comprar", "price": "32.34", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "priceSpecification": {"@type": "PriceSpecification", "price": "32.34", "priceCurrency": "USD", "valueAddedTaxIncluded": true}}}</script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-in">
+      <a class="brand" href="/">NiuBision</a>
+      <nav class="nav-links" aria-label="Navegación del libro">
+        <a class="hide-sm" href="#incluye">Qué incluye</a>
+        <a class="hide-sm" href="#partes">Los 51 programas</a>
+        <a class="hide-sm" href="#comparar">Libro vs. App</a>
+        <a class="hide-sm" href="#preguntas">Preguntas</a>
+        <a class="btn btn-primary btn-sm" href="#comprar">Comprar · $32.34</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="block" id="comprar">
+      <div class="wrap">
+        <div class="ok-box" id="l51Ok" hidden aria-live="polite">
+          <h3>Pago recibido. Preparando su descarga.</h3>
+          <p id="l51OkMsg">Estamos confirmando su pago con Stripe. Esto tarda solo unos segundos...</p>
+          <div class="ok-actions" id="l51OkActions" hidden>
+            <a class="btn btn-primary" id="l51Zip" href="#" rel="nofollow">Descargar paquete completo (.ZIP · 20.9 MB)</a>
+            <a class="btn btn-line" id="l51Movil" href="#" rel="nofollow">PDF teléfono (276 págs.)</a>
+            <a class="btn btn-line" id="l51Carta" href="#" rel="nofollow">PDF carta rellenable (267 págs.)</a>
+            <a class="btn btn-line" id="l51App" href="#" rel="nofollow">App HTML sin conexión</a>
+            <a class="btn btn-line" id="l51Tracker" href="#" rel="nofollow">Bono Excel (.xlsx)</a>
+          </div>
+        </div>
+
+        <div class="hero-grid">
+          <div>
+            <p class="eyebrow">Libro digital · Compra única · Sin mensualidad</p>
+            <h1>NiuBision: 51 Programas</h1>
+            <p class="lede">Elija sus días, su equipo y su meta. El plan ya está escrito, con orden y progresión real. El trabajo se ve. No se finge.</p>
+            <p style="color:var(--muted);margin:0 0 18px">Escrito en español por <strong style="color:var(--cream)">Miguel Morales</strong>, entrenador personal certificado por el DRD de Puerto Rico (Licencia #9798-3322359). Más de 10 años de experiencia, disciplina de veterano del Ejército y formación en psicología industrial.</p>
+
+            <div class="price-row">
+              <span class="price-big">$32.34 USD</span>
+              <span class="price-tag">$29 USD + IVU de PR 11.5% ($3.34) · pago único</span>
+            </div>
+
+            <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+              <button type="button" class="btn btn-primary" id="l51Buy">Comprar ahora y descargar · $32.34</button>
+              <a class="btn btn-line" href="#muestras">Ver páginas de muestra</a>
+            </div>
+            <p class="err" id="l51Err" hidden></p>
+            <p style="font-size:14px;color:var(--muted);margin-top:12px">Pago seguro con tarjeta vía Stripe. Descarga inmediata en pantalla y por correo. Si prefiere ATH Móvil o PayPal, escriba por WhatsApp al <a href="https://wa.me/17874544038">787-454-4038</a>.</p>
+          </div>
+
+          <figure class="cover-card">
+            <img src="/assets/libro51/carta-001-portada.png" alt="Portada del libro NiuBision: 51 Programas por Miguel Morales" width="612" height="792">
+            <figcaption class="cover-meta">267 págs. carta rellenable · 276 págs. móvil · App HTML sin conexión · Bono Excel</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="incluye">
+      <div class="wrap">
+        <p class="eyebrow">Todo incluido en una sola compra</p>
+        <h2>Qué recibe inmediatamente después de pagar</h2>
+        <div class="grid-2" style="margin-top:24px">
+          <div class="card">
+            <span class="badge">01 · EDICIÓN CARTA (8.5 × 11 IN)</span>
+            <h3>PDF rellenable e imprimible (267 páginas)</h3>
+            <p>183 hojas de sesión con tablas de registro de 4 semanas rellenables directamente en Adobe Acrobat Reader o Vista Previa, 261 marcadores y navegación interna sin enlaces rotos.</p>
+          </div>
+          <div class="card">
+            <span class="badge">02 · EDICIÓN TELÉFONO</span>
+            <h3>PDF móvil (276 páginas)</h3>
+            <p>Diseñado para leer sin hacer zoom mientras entrena en casa o en el gimnasio, con enlaces directos desde el índice y el selector de programas.</p>
+          </div>
+          <div class="card">
+            <span class="badge">03 · SIN INTERNET</span>
+            <h3>Aplicación HTML sin conexión</h3>
+            <p>Un archivo independiente que abre en su navegador local con cuestionario para elegir programa, filtros por días/equipo/meta y registro guardado en su dispositivo con respaldo exportable.</p>
+          </div>
+          <div class="card">
+            <span class="badge">04 · BONO INCLUIDO</span>
+            <h3>Registro de Sobrecarga Progresiva (.xlsx)</h3>
+            <p>Hoja de cálculo lista para Excel y Google Sheets, precargada con dos rutinas divididas de la Parte V (Split de 4 días y Split de 5 días), fórmulas automáticas de volumen semanal, 1RM estimado y marcas personales.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="partes">
+      <div class="wrap">
+        <p class="eyebrow">Estructura completa</p>
+        <h2>Seis partes, 51 programas de 2 a 6 días por semana</h2>
+        <p class="lede">Responda tres preguntas en la página 4 (meta, experiencia y días disponibles) y el selector lo lleva directo al programa que le toca.</p>
+        <div class="grid-3">
+          <div class="card"><span class="badge">PARTE I · 11 PROGRAMAS</span><h3>Empezar</h3><p>Calentamiento, progresión, RPE/RIR, seguridad, casa y rutinas desde cero.</p></div>
+          <div class="card"><span class="badge">PARTE II · 7 PROGRAMAS</span><h3>Cuerpo completo</h3><p>Todo el cuerpo en cada sesión, de 2 a 4 días por semana.</p></div>
+          <div class="card"><span class="badge">PARTE III · 11 PROGRAMAS</span><h3>Torso/pierna y empuje/tirón</h3><p>División por zonas o patrones de movimiento para volumen sostenido.</p></div>
+          <div class="card"><span class="badge">PARTE IV · 7 PROGRAMAS</span><h3>Fuerza y potencia</h3><p>Ejercicios básicos pesados primero, con reglas claras de progresión de carga.</p></div>
+          <div class="card"><span class="badge">PARTE V · 10 PROGRAMAS</span><h3>Hipertrofia y volumen</h3><p>Splits clásicos por grupo muscular: 4 días (espalda-bíceps / pecho-tríceps / pierna / hombro), un grupo por día (5 y 6 días), Volumen 10×10 y series descendentes.</p></div>
+          <div class="card"><span class="badge">PARTE VI · 5 PROGRAMAS</span><h3>Glúteo y especialidad</h3><p>Prioridad a cadera y glúteo sin descuidar fuerza general ni simetría.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="muestras">
+      <div class="wrap">
+        <p class="eyebrow">Mire por dentro antes de comprar</p>
+        <h2>Páginas reales del libro</h2>
+        <div class="preview-grid" style="margin-top:20px">
+          <figure class="preview-fig">
+            <img src="/assets/libro51/carta-004-quiz.png" alt="Selector de programas en 3 preguntas" loading="lazy">
+            <figcaption>Selector visual: elija su programa según meta, nivel y días reales.</figcaption>
+          </figure>
+          <figure class="preview-fig">
+            <img src="/assets/libro51/carta-195-apertura-hombro-4.png" alt="Apertura de programa de hipertrofia en la Parte V" loading="lazy">
+            <figcaption>Apertura de programa con ejercicios reales, meta y explicación técnica.</figcaption>
+          </figure>
+          <figure class="preview-fig">
+            <img src="/assets/libro51/carta-153-registro-cinco5-dia1.png" alt="Hoja de sesión con registro rellenable de 4 semanas" loading="lazy">
+            <figcaption>Hoja de sesión lista para llenar sus pesos, reps y RPE durante 4 semanas.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="comparar">
+      <div class="wrap">
+        <p class="eyebrow">Transparencia total</p>
+        <h2>Libro vs. App NB Workouts Premium</h2>
+        <p class="lede">Este libro reúne 51 programas de la biblioteca NiuBision en una edición fija para consulta perpetua. La aplicación NB Workouts se actualiza continuamente en la nube y actualmente ofrece 59 programas.</p>
+        <table>
+          <thead>
+            <tr><th>Característica</th><th>Libro: NiuBision 51 Programas</th><th>App NB Workouts Premium</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Precio</strong></td><td><strong>$29 USD + IVU ($32.34 total), pago único</strong></td><td>$11.14 USD/mes o $66.89 USD/año</td></tr>
+            <tr><td><strong>Acceso</strong></td><td>Descarga suya para siempre, 100% sin conexión</td><td>Cuenta web en línea</td></tr>
+            <tr><td><strong>Registro</strong></td><td>PDF rellenable, hojas imprimibles y bono Excel</td><td>Historial automático en la nube y carga sugerida por serie</td></tr>
+            <tr><td><strong>Catálogo</strong></td><td>51 programas curados en edición libro</td><td>Catálogo vivo (59 programas actuales)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="wrap">
+        <p class="eyebrow">Si más adelante desea acompañamiento</p>
+        <h2>¿Quiere que Miguel revise su técnica y su semana?</h2>
+        <p class="lede">El libro le da el plan completo para entrenar por su cuenta. Si desea supervisión directa, estos son los precios vigentes en niubision.com (IVU de PR incluido):</p>
+        <div class="grid-3">
+          <div class="card"><span class="badge">EVALUACIÓN · 40 MIN</span><h3>$43.49 USD</h3><p>Diagnóstico inicial y recomendación de plan. Acreditable si contrata 8 semanas o más.</p></div>
+          <div class="card"><span class="badge">COACHING EN LÍNEA</span><h3>Desde $108.16 / mes</h3><p>Base $108.16 · Estándar $143.84 · Premium $219.66 USD al mes.</p></div>
+          <div class="card"><span class="badge">RUTINA PUNTUAL</span><h3>$13.38 USD</h3><p>Armado de rutina escrita según su meta, días y equipo.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="preguntas">
+      <div class="wrap">
+        <p class="eyebrow">Preguntas frecuentes</p>
+        <h2>Dudas comunes antes de comprar</h2>
+        <div class="faq" style="margin-top:20px">
+          <details><summary>¿Necesito gimnasio?</summary><p>No. El libro incluye programas para entrenar en casa con peso corporal o mancuernas, programas en máquinas y programas completos de gimnasio.</p></details>
+          <details><summary>¿Sirve si nunca he entrenado con un plan?</summary><p>Sí. La Parte I tiene 11 programas de inicio y guías claras de calentamiento, progresión, sustituciones y esfuerzo percibido (RPE).</p></details>
+          <details><summary>¿Cómo recibo el libro después de pagar?</summary><p>En cuanto Stripe confirma el pago, esta misma página activa sus botones de descarga y también le enviamos los enlaces privados por correo electrónico.</p></details>
+          <details><summary>¿Las ventas tienen devolución?</summary><p>Por tratarse de un archivo digital, todas las ventas son finales. Si el archivo le llega dañado o no abre, escriba por WhatsApp al 787-454-4038 o a niubision@gmail.com y le enviamos una copia que funcione o, si no se puede resolver, le devolvemos el dinero. Es la misma política impresa en la página 2 del libro.</p></details>
+          <details><summary>¿Incluye dieta o promete bajar de peso en X días?</summary><p>No. NiuBision no vende promesas milagrosas ni dietas extremas. Usted recibe programación seria y verificable; el trabajo constante lo pone usted.</p></details>
+        </div>
+        <div class="disclaimer" style="margin-top:24px">
+          <strong>Aviso de salud:</strong> El contenido de este libro es educativo y no sustituye una evaluación médica ni supervisión clínica. Consulte a su médico antes de iniciar este o cualquier programa de ejercicio, especialmente si tiene lesiones, condiciones médicas o lleva tiempo sin entrenar.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p><strong>Miguel Morales · NiuBision</strong> · Entrenador personal certificado por el DRD de Puerto Rico · Licencia #9798-3322359</p>
+      <p>WhatsApp <a href="https://wa.me/17874544038">787-454-4038</a> · <a href="/terminos">Términos</a> · <a href="/privacidad">Privacidad</a></p>
+    </div>
+  </footer>
+
+  <script>
+  /* Libro 51 Programas: Stripe Checkout y descarga inmediata al volver (?libro51=ok&session_id=...). */
+  (function () {
+    var API = "__API_URL__";
+    var buy = document.getElementById("l51Buy"), err = document.getElementById("l51Err");
+    function showErr(m) { if (err) { err.textContent = m; err.hidden = false; } }
+    if (buy) buy.addEventListener("click", function () {
+      buy.disabled = true; if (err) err.hidden = true;
+      fetch(API + "/libro51/checkout", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: "{}" })
+        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+        .then(function (x) {
+          if (x.ok && x.j && /^https:\/\/checkout\.stripe\.com\//.test(x.j.url || "")) { location.href = x.j.url; return; }
+          throw new Error((x.j && x.j.error) || "error");
+        })
+        .catch(function () {
+          buy.disabled = false;
+          showErr("No se pudo abrir el pago. Intente de nuevo o escriba por WhatsApp al 787-454-4038.");
+        });
+    });
+
+    var q = new URLSearchParams(location.search);
+    var sid = q.get("session_id") || "";
+    if (q.get("libro51") !== "ok" || !/^cs_(test|live)_[A-Za-z0-9]+$/.test(sid)) return;
+    var box = document.getElementById("l51Ok"), msg = document.getElementById("l51OkMsg"), acts = document.getElementById("l51OkActions");
+    if (!box) return;
+    box.hidden = false;
+    var tries = 0;
+    (function poll() {
+      tries++;
+      fetch(API + "/libro51/order?session_id=" + encodeURIComponent(sid), { headers: { Accept: "application/json" }, cache: "no-store" })
+        .then(function (r) { return r.json().then(function (j) { return { s: r.status, j: j }; }); })
+        .then(function (x) {
+          if (x.s === 200 && x.j && x.j.downloads) {
+            document.getElementById("l51Zip").href = x.j.downloads.zip;
+            document.getElementById("l51Movil").href = x.j.downloads.movil;
+            document.getElementById("l51Carta").href = x.j.downloads.carta;
+            document.getElementById("l51App").href = x.j.downloads.app;
+            document.getElementById("l51Tracker").href = x.j.downloads.tracker;
+            acts.hidden = false;
+            msg.textContent = "Pago confirmado. Descargue sus archivos aquí abajo. También enviamos sus enlaces a " + (x.j.email || "su correo electrónico") + ".";
+            return;
+          }
+          if (x.s === 202 && tries < 15) { setTimeout(poll, 2000); return; }
+          throw new Error("pending");
+        })
+        .catch(function () {
+          if (tries < 4) { setTimeout(poll, 2500); return; }
+          msg.textContent = "Su pago está en proceso. En unos minutos recibirá un correo con todos sus enlaces de descarga. Si no llega, escriba por WhatsApp al 787-454-4038.";
+        });
+    })();
+  })();
+  </script>
+</body>
+</html>

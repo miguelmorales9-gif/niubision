@@ -3,6 +3,7 @@ import { clientGate, isSigned, canNotifyTraining, SIGN_PROMPT } from "./status.j
 import { dbMode, d1ReadRow, d1WriteRow } from "./db.js";
 import { sendWebPush } from "./webpush.js";
 import { createReto21Checkout, isReto21Session, upsertPaidOrder, sendStage, getOrder, downloadLinks, reto21Download, runReto21Followups, isSessionId } from "./reto21.js";
+import { createLibro51Checkout, isLibro51Session, upsertPaidLibro51Order, getLibro51Order, libro51DownloadLinks, downloadLibro51File, sendLibro51Delivery, revokeLibro51Order, runLibro51Retries } from "./libro51.js";
 import { stripeMode, createCheckout as stripeCheckout, verifySignature as stripeVerify, stripeApi, isFounderPlan, founderAllowed, founderLeft, FOUNDER_LIMIT } from "./stripe.js";
 const COACH_MAIL = "miguel.morales9@gmail.com";
 const LEGACY = "nb-cloud-v1";
@@ -279,7 +280,7 @@ function rlBucket(path, method) {
   if (path.indexOf("/api/log") === 0) return method === "POST" ? "log" : "auth";
   if (path === "/api/redeem" || path === "/api/receipt" || path === "/api/paid" || path === "/api/auth/me" || path === "/api/me") return "code";
   if (path === "/api/paypal" || path === "/api/stripe/webhook" || path === "/api/s2s/coaching-status") return "ipn";
-  if (path === "/api/stripe/checkout" || path === "/api/reto21/checkout") return "pay";
+  if (path === "/api/stripe/checkout" || path === "/api/reto21/checkout" || path === "/api/libro51/checkout") return "pay";
   if (path === "/api/reto21/order" || path === "/api/reto21/download") return "code";
   if (path === "/api/pay" || path === "/api/lead" || path === "/api/program-request" || path === "/api/report" || path.indexOf("/api/push/") === 0 && method === "POST") return "pay";
   if (method !== "GET" && method !== "HEAD") return "write";
@@ -1385,6 +1386,49 @@ async function handle(req, env) {
     } });
   }
 
+  // ---- Libro: NiuBision 51 Programas (producto digital; ver cloud/libro51.js) ----
+  if (path === "/api/libro51/checkout" && method === "POST") {
+    const mode = stripeMode(env);
+    if (mode === "rejected") return json({ error: "Stripe solo acepta llaves de prueba aquí" }, 400);
+    if (mode === "off") return json({ error: "Pago con tarjeta no disponible" }, 501);
+    const body = await req.json().catch(() => ({}));
+    try { const out = await createLibro51Checkout(env, body); return json({ ok: true, url: out.url, amount: out.amount }); }
+    catch (e) { return json({ error: e.message || "stripe_error" }, e.status === 400 ? 400 : 502); }
+  }
+  if (path === "/api/libro51/order" && method === "GET") {
+    const sid = String(url.searchParams.get("session_id") || "");
+    if (!isSessionId(sid)) return json({ error: "sesion_invalida" }, 400);
+    let order = await getLibro51Order(env, sid);
+    if (!order) {
+      // El webhook puede llegar segundos después de volver de Stripe: se verifica directo con Stripe.
+      const mode = stripeMode(env);
+      if (mode !== "test" && mode !== "live") return json({ error: "Pago con tarjeta no disponible" }, 501);
+      let s; try { s = await stripeApi(env, "GET", "/checkout/sessions/" + encodeURIComponent(sid)); } catch (e) { return json({ error: "no_encontrado" }, 404); }
+      if (!isLibro51Session(s) || !!s.livemode !== (mode === "live")) return json({ error: "no_encontrado" }, 404);
+      if (s.payment_status !== "paid") return json({ ok: false, pending: true }, 202);
+      const r = await upsertPaidLibro51Order(env, s);
+      order = r.order;
+      if (r.created) await libro51Sold(env, order);
+    }
+    if (order.revoked) return json({ error: "acceso_revocado" }, 410);
+    const em = String(order.email || "");
+    return json({ ok: true, email: em.replace(/^(.).*(@.*)$/, "$1•••$2"), deliverySent: !!(order.sent && order.sent.delivery), downloads: libro51DownloadLinks(env, order) }, 200, { "cache-control": "no-store" });
+  }
+  if (path === "/api/libro51/download" && method === "GET") {
+    const r = await downloadLibro51File(env, String(url.searchParams.get("token") || ""), String(url.searchParams.get("file") || ""));
+    if (r.status !== 200) return json({ error: r.error }, r.status);
+    return new Response(r.body, { status: 200, headers: {
+      "content-type": r.contentType,
+      "content-disposition": 'attachment; filename="' + r.filename + '"',
+      "cache-control": "private, no-store",
+      "x-robots-tag": "noindex, nofollow",
+      "x-content-type-options": "nosniff",
+      "x-frame-options": "DENY",
+      "referrer-policy": "no-referrer",
+      "access-control-allow-origin": "*"
+    } });
+  }
+
   if (path === "/api/stripe/webhook" && method === "POST") {
     const mode = stripeMode(env);
     if ((mode !== "test" && mode !== "live") || !env.STRIPE_WEBHOOK_SECRET) return json({ error: "stripe_inactivo" }, 501);
@@ -1403,6 +1447,19 @@ async function handle(req, env) {
         return json({ ok: true, reto21: true, created: r.created });
       }
       return json({ ok: true, reto21: true, ignored: ev.type });
+    }
+    if (String(ev.type || "").indexOf("checkout.session.") === 0 && isLibro51Session(o)) {
+      if ((ev.type === "checkout.session.completed" && o.payment_status === "paid") || ev.type === "checkout.session.async_payment_succeeded") {
+        const r = await upsertPaidLibro51Order(env, o);
+        if (r.created) await libro51Sold(env, r.order); else await sendLibro51Delivery(env, r.order);
+        return json({ ok: true, libro51: true, created: r.created });
+      }
+      return json({ ok: true, libro51: true, ignored: ev.type });
+    }
+    if (ev.type === "charge.refunded") {
+      const rv = await revokeLibro51Order(env, o);
+      if (rv.matched) return json({ ok: true, libro51: true, revoked: !!rv.revoked, reason: rv.reason });
+      return json({ ok: true, ignored: "reembolso: revíselo en Stripe" });
     }
     const meta = o.metadata || {};
     const invoice = String(meta.invoice || o.client_reference_id || "");
@@ -1425,7 +1482,6 @@ async function handle(req, env) {
       }
       return json({ ok: true, status: ev.type });
     }
-    if (ev.type === "charge.refunded") return json({ ok: true, ignored: "reembolso: revíselo en Stripe" });
     return json({ ok: true, ignored: ev.type });
   }
 
@@ -1566,6 +1622,8 @@ export default {
     catch (err) { console.error(JSON.stringify({ level: "error", ev: "cron_exception", msg: String(err && err.message || err).slice(0, 300) })); }
     try { await runReto21Followups(env, event && event.scheduledTime); }
     catch (err) { console.error(JSON.stringify({ level: "error", ev: "cron_reto21_exception", msg: String(err && err.message || err).slice(0, 300) })); }
+    try { await runLibro51Retries(env, event && event.scheduledTime); }
+    catch (err) { console.error(JSON.stringify({ level: "error", ev: "cron_libro51_exception", msg: String(err && err.message || err).slice(0, 300) })); }
   }
 };
 
@@ -1583,3 +1641,10 @@ function nbIvu(total) {
   return { base: (b / 100).toFixed(2), ivu: ((c - b) / 100).toFixed(2) };
 }
 export { runDailyReminders as _runDailyReminders, notifyClient as _notifyClient };
+
+// Compra nueva de NiuBision: 51 Programas: correo de entrega al instante (si falla, el cron lo reintenta) y aviso al coach.
+async function libro51Sold(env, order) {
+  await sendLibro51Delivery(env, order);
+  try { const row = await rowOf(env, "NIUBI"); await notifyCoach(env, row, "Libro 51 Programas vendido", (order.name || "Cliente") + " · " + order.amount + " USD", "/?view=inbox", "nb-libro51"); } catch (e) {}
+  console.log(JSON.stringify({ ev: "libro51_sold", delivery: !!(order.sent && order.sent.delivery), live: order.livemode }));
+}
