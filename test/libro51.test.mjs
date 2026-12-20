@@ -273,7 +273,7 @@ test("Libro51: /libro, /terminos, enlace en la portada y 4 imágenes de muestra"
   assert.match(libro, /todas las ventas son finales\. Si el archivo le llega dañado o no abre/);
   assert.match(libro, /\/libro51\/checkout/);
   assert.match(libro, /\/libro51\/order\?session_id=/);
-  for (const img of ["carta-001-portada.png", "carta-004-quiz.png", "carta-195-apertura-hombro-4.png", "carta-153-registro-cinco5-dia1.png"]) {
+  for (const img of ["portada-opcion-a.png", "carta-004-quiz.png", "carta-195-apertura-hombro-4.png", "carta-153-registro-cinco5-dia1.png"]) {
     assert.ok(libro.includes("/assets/libro51/" + img), img);
     assert.ok(existsSync("web/assets/libro51/" + img), "web/assets " + img);
   }
@@ -305,4 +305,27 @@ test("Libro51: precio y política coherentes entre /libro, /terminos y el correo
   }
   for (const [n, s] of [["libro", libro], ["terminos", terms]]) assert.match(s, /\$32\.34/, n);
   assert.match(LIBRO51.description, /32\.34 USD total/);
+});
+
+test("Libro51 v3: portada opción A, 276 págs. carta / 282 págs. móvil, descripción y correo actualizados", () => {
+  const libro = R("web/libro/index.html");
+  assert.match(libro, /<img src="\/assets\/libro51\/portada-opcion-a\.png"/);
+  assert.ok(!libro.includes("carta-001-portada.png"), "la portada anterior ya no se usa");
+  assert.ok(existsSync("web/assets/libro51/portada-opcion-a.png"));
+  assert.match(libro, /"image": \["__WEB_URL__\/assets\/libro51\/portada-opcion-a\.png"\]/);
+  assert.match(libro, /PDF teléfono \(282 págs\.\)/);
+  assert.match(libro, /PDF carta rellenable \(276 págs\.\)/);
+  assert.match(libro, /276 págs\. carta rellenable · 282 págs\. móvil/);
+  assert.match(libro, /Bono Excel \(5 pestañas\)/);
+  assert.ok(!/267 p/.test(libro), "sin conteos de páginas anteriores");
+  assert.match(LIBRO51.description, /PDF carta rellenable \(276 págs\.\) \+ PDF móvil \(282 págs\.\)/);
+  assert.match(LIBRO51_EMAIL_HTML, /Descargar PDF para teléfono \(282 páginas\)/);
+  assert.match(LIBRO51_EMAIL_HTML, /Descargar PDF carta rellenable \(276 páginas\)/);
+  const mail = renderLibro51Email({}, { token: "a".repeat(64) });
+  assert.match(mail.text, /PDF para teléfono \(282 páginas\)/);
+  assert.match(mail.text, /PDF carta rellenable \(276 páginas\)/);
+  assert.match(libro, /\$32\.34/);
+  assert.match(libro, /todas las ventas son finales/);
+  const up = R("scripts/libro51-upload-assets.sh");
+  for (const h of ["066365322f928a692adeb95322fe58ff40927f38e662737a210e4a54a6d9451f", "4a12be8c2e995efa02afdde978278a9d78f0245390829bf7d2b95b94b6a74e78", "8e6d77e55b9f75e0992a37e6c8b7df3dba2a2ef94720b8d399d1ca7666f7fa11", "9ada37baa68ca7a199c6c12629be075acf92988a5e4eecdb70b8b36a552b0b01", "d3453be0554aa58cfa1c1af87a79290d430f0553249147e0ca2a33d231f574e2"]) assert.ok(up.includes(h), h);
 });
