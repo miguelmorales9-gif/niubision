@@ -349,3 +349,26 @@ test("Libro51 Edición Maestra (7 libros): portadas aprobadas, 7 libros / 14 PDF
   assert.ok(!/asset:libro51:(carta|movil)\.pdf/.test(up), "el script todavía sube carta/movil");
   assert.match(up, /Producción requiere --confirmo-produccion/);
 });
+
+test("Portada: enlace Libro en la navegación (escritorio y móvil) y sección del libro justo debajo de #planes, con #quien intacto", () => {
+  const home = R("web/index.html");
+  const nav = home.slice(home.indexOf('<nav class="nav-links"'), home.indexOf("</nav>"));
+  const mob = home.slice(home.indexOf('<div id="mobile-nav"'), home.indexOf('<div class="scrim"'));
+  for (const [n, block] of [["desktop", nav], ["móvil", mob]]) {
+    assert.match(block, /<a href="#planes">Planes<\/a>\s*<a href="\/libro\/">Libro<\/a>\s*<a href="#quien">Quién<\/a>/, n + ": Libro entre Planes y Quién");
+    assert.equal((block.match(/href="\/libro\/"/g) || []).length, 1, n);
+  }
+  const planes = home.indexOf('<section class="block" id="planes">');
+  const libro = home.indexOf('<section class="block libro-home" id="libro"');
+  const reto = home.indexOf('<section class="block reto21" id="reto-21-dias"');
+  assert.ok(planes > 0 && libro > planes && reto > libro, "la sección #libro va después de #planes y antes del Reto 21 días");
+  assert.ok(!/<section/.test(home.slice(home.indexOf("</section>", planes) + 10, libro)), "ninguna sección entre #planes y #libro");
+  const sec = home.slice(libro, reto);
+  assert.match(sec, /<img src="\/assets\/libro51\/grid-maestra\.jpg"[^>]*loading="lazy"/);
+  assert.ok(existsSync("web/assets/libro51/grid-maestra.jpg"));
+  assert.match(sec, /href="\/libro\/"/);
+  for (const t of ["Edición Maestra", "7 libros", "51 programas", "14 PDFs", "app HTML", "Excel", "$29.00 USD + IVU", "$32.34", "El trabajo se ve, no se finge"]) assert.ok(sec.includes(t), "sección sin: " + t);
+  assert.ok(!/see the work/i.test(sec));
+  assert.match(home, /<section class="block" id="quien">/);
+  assert.ok(home.indexOf('<section class="block" id="quien">') > reto);
+});
