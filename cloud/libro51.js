@@ -5,6 +5,7 @@
 // Inerte sin STRIPE_SECRET_KEY (checkout) y sin RESEND_API_KEY (el correo queda pendiente y el cron horario lo reintenta).
 // Política (Miguel, 20 dic 2026): ventas finales; si el archivo llega dañado o no abre, reemplazo o reembolso.
 import { stripeApi } from "./stripe.js";
+import { sanitizeUtm, clientReferenceId, LIBRO51_PRODUCT_SLUG } from "./metacapi.js";
 
 export const LIBRO51 = {
   id: "libro51",
@@ -34,11 +35,16 @@ const emailOk = (e) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(e || "").trim())
 export function webUrl(env) { return String((env && env.WEB_URL) || "https://niubision.com").replace(/\/$/, ""); }
 export function apiUrl(env) { return String((env && env.API_PUBLIC_URL) || "https://api.niubision.com").replace(/\/$/, ""); }
 
-/** Parámetros de Stripe Checkout (exportado para pruebas). Precio fijo del servidor: no confía en el cliente. */
+/**
+ * Parámetros de Stripe Checkout (exportado para pruebas). Precio fijo del servidor: no confía en el cliente.
+ * Medición (Meta Ads): UTMs del navegador → client_reference_id (slug, máx. 200) + metadata de la sesión y del PaymentIntent.
+ * kind: "libro51" se mantiene: es la clave con la que el webhook, la entrega y el reembolso reconocen la compra.
+ */
 export function libro51CheckoutParams(env, body) {
   const web = webUrl(env);
   const email = String((body && body.email) || "").trim();
-  const meta = { product: "libro51", kind: "libro51" };
+  const utm = sanitizeUtm(body);
+  const meta = Object.assign({ product: LIBRO51_PRODUCT_SLUG, kind: "libro51" }, utm);
   let ids = {}; try { ids = JSON.parse((env && env.STRIPE_PRICES) || "{}"); } catch (e) {}
   const line = ids.libro51
     ? { price: ids.libro51, quantity: 1 }
@@ -46,6 +52,7 @@ export function libro51CheckoutParams(env, body) {
   return {
     mode: "payment",
     "line_items[0]": line,
+    client_reference_id: clientReferenceId(utm),
     success_url: web + "/libro/?libro51=ok&session_id={CHECKOUT_SESSION_ID}",
     cancel_url: web + "/libro/#comprar",
     locale: "es",
@@ -66,7 +73,7 @@ export function newToken() { return hex(crypto.getRandomValues(new Uint8Array(32
 
 export function isLibro51Session(o) {
   const m = (o && o.metadata) || {};
-  return m.product === "libro51" || m.kind === "libro51";
+  return m.product === "libro51" || m.kind === "libro51" || m.product === LIBRO51_PRODUCT_SLUG;
 }
 const piId = (v) => (v && typeof v === "object" ? String(v.id || "") : String(v || ""));
 
