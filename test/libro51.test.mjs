@@ -42,8 +42,10 @@ test("Libro51: precio 3234 centavos ($32.34 = $29 + IVU 11.5 %) y parámetros de
   assert.equal(p["line_items[0]"].price_data.unit_amount, 3234, "el cliente no fija el precio");
   assert.equal(p["line_items[0]"].price_data.currency, "usd");
   assert.match(p["line_items[0]"].price_data.product_data.description, /32\.34 USD total/);
-  assert.deepEqual(p.metadata, { product: "libro51", kind: "libro51" });
-  assert.deepEqual(p.payment_intent_data.metadata, { product: "libro51", kind: "libro51" });
+  // Meta Ads: product = slug del brief; kind: "libro51" se mantiene para webhook, entrega y reembolso.
+  assert.deepEqual(p.metadata, { product: "51-programas-edicion-maestra", kind: "libro51" });
+  assert.deepEqual(p.payment_intent_data.metadata, { product: "51-programas-edicion-maestra", kind: "libro51" });
+  assert.equal(p.client_reference_id, "directo", "sin UTMs: client_reference_id de respaldo");
   assert.equal(p.payment_intent_data.description, LIBRO51.name);
   assert.equal(p.success_url, "https://niubision.com/libro/?libro51=ok&session_id={CHECKOUT_SESSION_ID}");
   assert.equal(p.cancel_url, "https://niubision.com/libro/#comprar");
@@ -54,7 +56,8 @@ test("Libro51: precio 3234 centavos ($32.34 = $29 + IVU 11.5 %) y parámetros de
   const r = await createLibro51Checkout({ STRIPE_SECRET_KEY: "sk_test_x" }, {}, f);
   assert.equal(r.amount, "32.34");
   assert.equal(body.get("line_items[0][price_data][unit_amount]"), "3234");
-  assert.equal(body.get("payment_intent_data[metadata][product]"), "libro51");
+  assert.equal(body.get("payment_intent_data[metadata][product]"), "51-programas-edicion-maestra");
+  assert.equal(body.get("payment_intent_data[metadata][kind]"), "libro51");
   assert.equal(body.get("success_url"), "https://niubision.com/libro/?libro51=ok&session_id={CHECKOUT_SESSION_ID}");
 });
 

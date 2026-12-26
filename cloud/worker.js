@@ -4,6 +4,7 @@ import { dbMode, d1ReadRow, d1WriteRow } from "./db.js";
 import { sendWebPush } from "./webpush.js";
 import { createReto21Checkout, isReto21Session, upsertPaidOrder, sendStage, getOrder, downloadLinks, reto21Download, runReto21Followups, isSessionId } from "./reto21.js";
 import { createLibro51Checkout, isLibro51Session, upsertPaidLibro51Order, getLibro51Order, libro51DownloadLinks, downloadLibro51File, sendLibro51Delivery, revokeLibro51Order, runLibro51Retries } from "./libro51.js";
+import { capiEnabled, requestContext, buildEvent, sendCapi, sendPurchaseOnce, saveCheckoutContext, sourceUrl, isEventId, defer, LIBRO51_META } from "./metacapi.js";
 import { stripeMode, createCheckout as stripeCheckout, verifySignature as stripeVerify, stripeApi, isFounderPlan, founderAllowed, founderLeft, FOUNDER_LIMIT } from "./stripe.js";
 const COACH_MAIL = "miguel.morales9@gmail.com";
 const LEGACY = "nb-cloud-v1";
@@ -280,7 +281,7 @@ function rlBucket(path, method) {
   if (path.indexOf("/api/log") === 0) return method === "POST" ? "log" : "auth";
   if (path === "/api/redeem" || path === "/api/receipt" || path === "/api/paid" || path === "/api/auth/me" || path === "/api/me") return "code";
   if (path === "/api/paypal" || path === "/api/stripe/webhook" || path === "/api/s2s/coaching-status") return "ipn";
-  if (path === "/api/stripe/checkout" || path === "/api/reto21/checkout" || path === "/api/libro51/checkout") return "pay";
+  if (path === "/api/stripe/checkout" || path === "/api/reto21/checkout" || path === "/api/libro51/checkout" || path === "/api/libro51/event") return "pay";
   if (path === "/api/reto21/order" || path === "/api/reto21/download") return "code";
   if (path === "/api/pay" || path === "/api/lead" || path === "/api/program-request" || path === "/api/report" || path.indexOf("/api/push/") === 0 && method === "POST") return "pay";
   if (method !== "GET" && method !== "HEAD") return "write";
@@ -872,7 +873,7 @@ async function dailySummary(env, day) {
   };
 }
 
-async function handle(req, env) {
+async function handle(req, env, execCtx) {
   globalThis.__NB_PREVIEW = !!(env && env.NB_PREVIEW === "1");
   const url = new URL(req.url);
   const path = url.pathname.replace(/\/$/, "") || "/";
@@ -1392,8 +1393,32 @@ async function handle(req, env) {
     if (mode === "rejected") return json({ error: "Stripe solo acepta llaves de prueba aquí" }, 400);
     if (mode === "off") return json({ error: "Pago con tarjeta no disponible" }, 501);
     const body = await req.json().catch(() => ({}));
-    try { const out = await createLibro51Checkout(env, body); return json({ ok: true, url: out.url, amount: out.amount }); }
+    try {
+      const out = await createLibro51Checkout(env, body);
+      // Meta CAPI (solo medición; nunca demora ni rompe el checkout): InitiateCheckout con el mismo event_id del Pixel.
+      if (capiEnabled(env) && out.id) {
+        const now = Date.now();
+        const mctx = Object.assign(requestContext(req, body, now), { url: sourceUrl(libro51WebUrl(env), body && body.event_source_url) });
+        await defer(execCtx, (async () => {
+          await saveCheckoutContext(env, out.id, mctx);
+          if (!capiLive(env)) return;
+          const eventId = isEventId(body && body.event_id) ? String(body.event_id) : "ic." + out.id;
+          await sendCapi(env, await buildEvent({ name: "InitiateCheckout", eventId, timeMs: now, url: mctx.url, ctx: mctx, custom: { num_items: 1 } }));
+        })());
+      }
+      return json({ ok: true, url: out.url, amount: out.amount });
+    }
     catch (e) { return json({ error: e.message || "stripe_error" }, e.status === 400 ? 400 : 502); }
+  }
+  if (path === "/api/libro51/event" && method === "POST") {
+    // Meta CAPI: ViewContent de /libro/ con el event_id del Pixel (deduplicación). No-op sin META_CAPI_TOKEN.
+    const body = await req.json().catch(() => ({}));
+    if (!body || body.event_name !== "ViewContent" || !isEventId(body.event_id)) return json({ error: "evento_invalido" }, 400);
+    if (!capiEnabled(env) || !capiLive(env)) return json({ ok: true, capi: false });
+    const now = Date.now();
+    const mctx = requestContext(req, body, now);
+    await defer(execCtx, (async () => sendCapi(env, await buildEvent({ name: "ViewContent", eventId: String(body.event_id), timeMs: now, url: sourceUrl(libro51WebUrl(env), body.event_source_url), ctx: mctx })))());
+    return json({ ok: true, capi: true });
   }
   if (path === "/api/libro51/order" && method === "GET") {
     const sid = String(url.searchParams.get("session_id") || "");
@@ -1408,11 +1433,14 @@ async function handle(req, env) {
       if (s.payment_status !== "paid") return json({ ok: false, pending: true }, 202);
       const r = await upsertPaidLibro51Order(env, s);
       order = r.order;
-      if (r.created) await libro51Sold(env, order);
+      if (r.created) await libro51Sold(env, order, execCtx, s);
     }
     if (order.revoked) return json({ error: "acceso_revocado" }, 410);
     const em = String(order.email || "");
-    return json({ ok: true, email: em.replace(/^(.).*(@.*)$/, "$1•••$2"), deliverySent: !!(order.sent && order.sent.delivery), downloads: libro51DownloadLinks(env, order) }, 200, { "cache-control": "no-store" });
+    // purchase: solo existe aquí, con la orden ya pagada y verificada (webhook firmado o consulta directa a Stripe).
+    // event_id = ID de la sesión de Checkout → el Pixel (navegador) y CAPI (servidor) deduplican y recargar no duplica.
+    const purchase = { event_id: order.sessionId, value: Number(order.amount) || LIBRO51_META.value, currency: "USD", content_ids: LIBRO51_META.content_ids, content_type: "product", content_name: LIBRO51_META.content_name, num_items: 1 };
+    return json({ ok: true, email: em.replace(/^(.).*(@.*)$/, "$1•••$2"), deliverySent: !!(order.sent && order.sent.delivery), downloads: libro51DownloadLinks(env, order), purchase }, 200, { "cache-control": "no-store" });
   }
   if (path === "/api/libro51/download" && method === "GET") {
     const r = await downloadLibro51File(env, String(url.searchParams.get("token") || ""), String(url.searchParams.get("file") || ""));
@@ -1451,7 +1479,7 @@ async function handle(req, env) {
     if (String(ev.type || "").indexOf("checkout.session.") === 0 && isLibro51Session(o)) {
       if ((ev.type === "checkout.session.completed" && o.payment_status === "paid") || ev.type === "checkout.session.async_payment_succeeded") {
         const r = await upsertPaidLibro51Order(env, o);
-        if (r.created) await libro51Sold(env, r.order); else await sendLibro51Delivery(env, r.order);
+        if (r.created) await libro51Sold(env, r.order, execCtx, o); else await sendLibro51Delivery(env, r.order);
         return json({ ok: true, libro51: true, created: r.created });
       }
       return json({ ok: true, libro51: true, ignored: ev.type });
@@ -1607,9 +1635,9 @@ async function handle(req, env) {
 
 export { b32decode, totpAt, totpOk, sessionAlive, SESSION_RULES, safeEq, pinOk, pinMatch };
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     try {
-      return await handle(request, env);
+      return await handle(request, env, ctx);
     } catch (err) {
       let path = "";
       try { path = new URL(request.url).pathname; } catch (e) {}
@@ -1643,7 +1671,13 @@ function nbIvu(total) {
 export { runDailyReminders as _runDailyReminders, notifyClient as _notifyClient };
 
 // Compra nueva de NiuBision: 51 Programas: correo de entrega al instante (si falla, el cron lo reintenta) y aviso al coach.
-async function libro51Sold(env, order) {
+// Meta CAPI de ViewContent/InitiateCheckout: solo con Stripe en vivo o con META_TEST_EVENT_CODE (vista previa sin ruido en el Pixel real).
+function capiLive(env) { return stripeMode(env) === "live" || !!(env && env.META_TEST_EVENT_CODE); }
+function libro51WebUrl(env) { return String((env && env.WEB_URL) || "https://niubision.com").replace(/\/$/, ""); }
+
+async function libro51Sold(env, order, execCtx, session) {
+  // Meta CAPI Purchase: una sola vez por sesión (guardia KV), en segundo plano; no afecta la entrega.
+  if (session && capiEnabled(env)) await defer(execCtx, sendPurchaseOnce(env, session, { webBase: libro51WebUrl(env) }));
   await sendLibro51Delivery(env, order);
   try { const row = await rowOf(env, "NIUBI"); await notifyCoach(env, row, "Libro 51 Programas vendido", (order.name || "Cliente") + " · " + order.amount + " USD", "/?view=inbox", "nb-libro51"); } catch (e) {}
   console.log(JSON.stringify({ ev: "libro51_sold", delivery: !!(order.sent && order.sent.delivery), live: order.livemode }));

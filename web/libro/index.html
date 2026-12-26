@@ -135,8 +135,15 @@
     }
   </style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "@id": "__WEB_URL__/libro/#libro51", "name": "NiuBision: 51 Programas · Edición Maestra", "description": "Colección de 7 libros (Guía Maestra + Volúmenes I–VI) con 51 programas de entrenamiento en español: 14 PDFs (7 Edición Carta rellenable con 13,543 campos rellenables + 7 Edición Teléfono), 183 hojas de sesión, app HTML interactiva, Excel de sobrecarga progresiva y LEEME.txt.", "image": ["__WEB_URL__/assets/libro51/grid-maestra.jpg"], "brand": {"@type": "Brand", "name": "NiuBision"}, "offers": {"@type": "Offer", "url": "__WEB_URL__/libro/#comprar", "price": "32.34", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "priceSpecification": {"@type": "PriceSpecification", "price": "32.34", "priceCurrency": "USD", "valueAddedTaxIncluded": true}}}</script>
+  <!-- Meta Pixel (solo /libro/; medición de Meta Ads). Un solo init + PageView. -->
+  <script>
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1375176789691059');
+  fbq('track', 'PageView');
+  </script>
 </head>
 <body>
+  <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1375176789691059&amp;ev=PageView&amp;noscript=1"></noscript>
   <header class="nav">
     <div class="wrap nav-in">
       <a class="brand" href="/">NiuBision</a>
@@ -341,6 +348,71 @@
   </footer>
 
   <script>
+  /* Meta Ads (solo medición): ViewContent, InitiateCheckout, WhatsAppClick y Purchase verificado; UTMs → Stripe. */
+  (function () {
+    var API = "__API_URL__";
+    var P = { content_ids: ["51-programas-edicion-maestra"], content_type: "product", content_name: "NiuBision: 51 Programas · Edición Maestra", value: 32.34, currency: "USD" };
+    var KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+    var SK = "nb_l51_attr", TTL = 30 * 24 * 3600 * 1000;
+    function stores() { var s = []; try { s.push(window.sessionStorage); } catch (e) {} try { s.push(window.localStorage); } catch (e) {} return s; }
+    function readAttr() {
+      var s = stores();
+      for (var i = 0; i < s.length; i++) {
+        try { var a = JSON.parse(s[i].getItem(SK) || "null"); if (a && a.ts && Date.now() - a.ts < TTL) return a; } catch (e) {}
+      }
+      return {};
+    }
+    function saveAttr(a) { var s = stores(); for (var i = 0; i < s.length; i++) { try { s[i].setItem(SK, JSON.stringify(a)); } catch (e) {} } }
+    var q = new URLSearchParams(location.search), fresh = {}, any = false;
+    KEYS.forEach(function (k) { var v = q.get(k); if (v) { fresh[k] = v.slice(0, 100); any = true; } });
+    if (q.get("fbclid")) { fresh.fbclid = q.get("fbclid").slice(0, 500); any = true; }
+    if (any) { fresh.ts = Date.now(); saveAttr(fresh); } /* último toque: una visita nueva con UTMs reemplaza la anterior */
+    function cookie(n) { var m = document.cookie.match(new RegExp("(?:^|; )" + n + "=([^;]*)")); return m ? decodeURIComponent(m[1]) : ""; }
+    function eid(p) { return p + "." + (window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2, 12)); }
+    function fb() { return typeof window.fbq === "function" ? window.fbq : null; }
+    function payload(extra) {
+      var a = readAttr(), o = { event_source_url: location.href.split("#")[0].slice(0, 1000), fbp: cookie("_fbp"), fbc: cookie("_fbc"), fbclid: a.fbclid || "" };
+      KEYS.forEach(function (k) { if (a[k]) o[k] = a[k]; });
+      for (var k in extra) o[k] = extra[k];
+      return o;
+    }
+    function seen(k) { var s = stores(); for (var i = 0; i < s.length; i++) { try { if (s[i].getItem(k)) return true; } catch (e) {} } return false; }
+    window.NBL51M = {
+      /* Clic en comprar: InitiateCheckout (antes de ir a Stripe) y cuerpo para /libro51/checkout con UTMs + event_id. */
+      checkoutBody: function () {
+        var id = eid("ic"), f = fb();
+        if (f) f("track", "InitiateCheckout", { value: P.value, currency: P.currency, content_ids: P.content_ids, content_type: P.content_type, num_items: 1 }, { eventID: id });
+        return JSON.stringify(payload({ event_id: id }));
+      },
+      /* Purchase SOLO con la respuesta verificada del servidor (purchase.event_id = sesión de Stripe cs_...). Recargar no duplica. */
+      purchase: function (p) {
+        if (!p || !/^cs_(test|live)_[A-Za-z0-9]+$/.test(p.event_id || "")) return false;
+        var k = "nb_l51_purchase:" + p.event_id, f = fb();
+        if (!f || seen(k)) return false;
+        f("track", "Purchase", { value: Number(p.value) || P.value, currency: "USD", content_ids: P.content_ids, content_type: P.content_type, content_name: P.content_name, num_items: 1 }, { eventID: p.event_id });
+        var s = stores(); for (var i = 0; i < s.length; i++) { try { s[i].setItem(k, String(Date.now())); } catch (e) {} }
+        return true;
+      }
+    };
+    /* ViewContent al cargar /libro/ (no en el regreso de Stripe). Mismo event_id al servidor (CAPI) para deduplicar. */
+    if (q.get("libro51") !== "ok") {
+      var vid = eid("vc"), f0 = fb();
+      if (f0) f0("track", "ViewContent", P, { eventID: vid });
+      var sendVc = function () {
+        try { fetch(API + "/libro51/event", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload({ event_name: "ViewContent", event_id: vid })), keepalive: true }).catch(function () {}); } catch (e) {}
+      };
+      if (document.readyState === "complete") setTimeout(sendVc, 300); else window.addEventListener("load", function () { setTimeout(sendVc, 300); });
+    }
+    /* WhatsApp (ATH Móvil / PayPal): evento personalizado; no es Purchase ni InitiateCheckout. */
+    document.addEventListener("click", function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href*="wa.me/"]') : null, f = fb();
+      if (!a || !f) return;
+      f("trackCustom", "WhatsAppClick", { value: P.value, currency: P.currency, content_ids: P.content_ids, content_name: P.content_name, placement: a.closest("#comprar") ? "comprar" : a.closest("footer") ? "pie" : "preguntas" });
+    }, true);
+  })();
+  </script>
+
+  <script>
   /* Libro 51 Programas: Stripe Checkout y descarga inmediata al volver (?libro51=ok&session_id=...). */
   (function () {
     var API = "__API_URL__";
@@ -348,7 +420,7 @@
     function showErr(m) { if (err) { err.textContent = m; err.hidden = false; } }
     if (buy) buy.addEventListener("click", function () {
       buy.disabled = true; if (err) err.hidden = true;
-      fetch(API + "/libro51/checkout", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: "{}" })
+      fetch(API + "/libro51/checkout", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: (function () { try { return window.NBL51M ? window.NBL51M.checkoutBody() : "{}"; } catch (e) { return "{}"; } })() })
         .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
         .then(function (x) {
           if (x.ok && x.j && /^https:\/\/checkout\.stripe\.com\//.test(x.j.url || "")) { location.href = x.j.url; return; }
@@ -377,6 +449,7 @@
             document.getElementById("l51App").href = x.j.downloads.app;
             document.getElementById("l51Tracker").href = x.j.downloads.tracker;
             acts.hidden = false;
+            try { if (window.NBL51M && x.j.purchase) window.NBL51M.purchase(x.j.purchase); } catch (e) {}
             msg.textContent = "Pago confirmado. Descargue sus archivos aquí abajo. También enviamos sus enlaces a " + (x.j.email || "su correo electrónico") + ".";
             return;
           }
