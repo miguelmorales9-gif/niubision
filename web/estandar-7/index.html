@@ -128,5 +128,39 @@
       <p><a href="/terminos">Términos</a> · <a href="/privacidad">Privacidad</a></p>
     </div>
   </footer>
+  <script>
+  /* ESTÁNDAR 7 (solo medición): clic en cualquier enlace al PDF = Lead (+ GuideDownload) con UTMs. No bloquea ni retrasa la descarga. */
+  (function () {
+    var KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+    var PDF = /(?:^|\/)estandar-7-niubision\.pdf(?:[?#]|$)/i;
+    function eid(p) { return p + "." + (window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2, 12)); }
+    function params() {
+      var o = { content_name: "ESTANDAR 7", content_category: "guia_gratis", content_ids: ["estandar-7"], value: 0, currency: "USD" };
+      try {
+        var q = new URLSearchParams(location.search);
+        KEYS.forEach(function (k) { var v = q.get(k); if (v) o[k] = v.slice(0, 100); });
+      } catch (e) {}
+      return o;
+    }
+    function onClick(e) {
+      try {
+        if (e.__nbE7Lead) return; /* un solo Lead por clic, aunque el listener se registre dos veces */
+        var t = e.target;
+        if (t && t.nodeType === 3) t = t.parentNode;
+        var a = t && t.closest ? t.closest("a[href]") : null;
+        if (!a || !PDF.test(a.getAttribute("href") || "")) return;
+        e.__nbE7Lead = true;
+        var f = typeof window.fbq === "function" ? window.fbq : null;
+        if (!f) return;
+        var p = params();
+        f("track", "Lead", p, { eventID: eid("lead") });
+        f("trackCustom", "GuideDownload", p, { eventID: eid("gd") });
+      } catch (err) { /* la descarga sigue igual */ }
+    }
+    /* Fase de captura: se registra antes de que el navegador abra/descargue el PDF; nunca se llama preventDefault. */
+    document.addEventListener("click", onClick, true);
+    document.addEventListener("auxclick", function (e) { if (e.button === 1) onClick(e); }, true);
+  })();
+  </script>
 </body>
 </html>
